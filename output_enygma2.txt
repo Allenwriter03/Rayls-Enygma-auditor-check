@@ -1,0 +1,139 @@
+Enygma Public on the Rayls testnet: who can read, and who can change it (second check)
+run at 2026-12-10 07:24 UTC, RPC https://testnet-rpc.rayls.com
+chain ID 7295799 (matches Rayls Testnet 7295799)
+all RPC reads pinned to block 27,811,455 (2026-12-10 07:24:47 UTC)
+explorer history (logs) is read at run time and filtered to blocks up to the pinned block
+
+== 1. UserRegistry (behind UserRegistryProxy 0xa473291ffb33e2276f364fae169f03c4406719e9)
+   implementation (EIP-1967 slot): 0x2b42b07db605aea29ef2768d249ce8d17c4267f4  UserRegistry
+   owner(): 0xbf099175a241194c38e977735d59ccb22596d775  = OwnerMultisig
+   getUserCount(): 583 registered accounts
+   auditorPublicKey(): 1184 bytes  (an ML-KEM-768 public key is 1,184 bytes)
+   registrationFee(): 0
+   importOpen(): False
+   getAuditorAccounts(): 7 account(s)
+      0x71af09966cbed4434cca97c40fa38b8083548b95  isAuditor = True
+      0x3bffb10f6f17f15164fbc0416f1bc42c56b2c191  isAuditor = True
+      0xd04004a3715f8428674a01ffde2069c181d4b0fd  isAuditor = True
+      0x23c5a5138ad66ff376a7a20248ec47a64d7b3fc9  isAuditor = True
+      0x67359d4ed15116fc5d15c96d0f0b049bae34688f  isAuditor = False
+      0x7dd26477c7f86a1d4cdfaeb73741577def7905ef  isAuditor = False
+      0xf52b7eba863ee3378cc9dd60efd62df1bb08f567  isAuditor = False
+   my wallet 0x7d1cc529d4ea681b987d80c38fce5a1736afad69: isRegistered = True
+      getKeys: spend public key set = True; view public key 1184 bytes
+      getAuditCiphertexts: mlKemAuditCt 1088 bytes, aesAuditCt 92 bytes  (my view key, encrypted to the auditor's key)
+   my second wallet 0xb1a551a0ff6058961c40e86e89d5e8a9a8338d79: isRegistered = True
+      getKeys: spend public key set = True; view public key 1184 bytes
+      getAuditCiphertexts: mlKemAuditCt 1088 bytes, aesAuditCt 92 bytes  (my view key, encrypted to the auditor's key)
+
+== 2. Who holds the roles (history from RoleGranted/RoleRevoked, then hasRole at the pinned block)
+   EnygmaDvp 0x7ec57a8f97b636a4b54633df826b2a4311018996: 6 role events
+      block 21,380,431: RoleGranted DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,431: RoleGranted DEFAULT_ADMIN_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,526: RoleGranted DEFAULT_OWNER_ROLE -> 0xbf099175a241194c38e977735d59ccb22596d775 OwnerMultisig
+      block 21,380,534: RoleGranted DEFAULT_ADMIN_ROLE -> 0xbf099175a241194c38e977735d59ccb22596d775 OwnerMultisig
+      block 21,380,540: RoleRevoked DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,549: RoleRevoked DEFAULT_ADMIN_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      hasRole DEFAULT_ADMIN_ROLE: 0xbf099175a241194c38e977735d59ccb22596d775 (OwnerMultisig)
+      hasRole DEFAULT_OWNER_ROLE: 0xbf099175a241194c38e977735d59ccb22596d775 (OwnerMultisig)
+      hasRole DEFAULT_DVP_ROLE: none of the checked addresses
+   Verifier 0xfa3a53ec650bfd4ca3e8461abce243382a1037af: 7 role events
+      block 21,380,414: RoleGranted DEFAULT_ADMIN_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,414: RoleGranted DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,439: RoleGranted DEFAULT_OWNER_ROLE -> 0x7ec57a8f97b636a4b54633df826b2a4311018996 EnygmaDvp
+      block 21,380,558: RoleGranted DEFAULT_OWNER_ROLE -> 0xbf099175a241194c38e977735d59ccb22596d775 OwnerMultisig
+      block 21,380,567: RoleGranted DEFAULT_ADMIN_ROLE -> 0xbf099175a241194c38e977735d59ccb22596d775 OwnerMultisig
+      block 21,380,575: RoleRevoked DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,584: RoleRevoked DEFAULT_ADMIN_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      hasRole DEFAULT_ADMIN_ROLE: 0xbf099175a241194c38e977735d59ccb22596d775 (OwnerMultisig)
+      hasRole DEFAULT_OWNER_ROLE: 0x7ec57a8f97b636a4b54633df826b2a4311018996 (EnygmaDvp), 0xbf099175a241194c38e977735d59ccb22596d775 (OwnerMultisig)
+      hasRole DEFAULT_DVP_ROLE: none of the checked addresses
+   USDr vault 0x1edb224cf8637f92efadaf47ef9e70c044d75584: 3 role events
+      block 21,380,495: RoleGranted DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,495: RoleGranted DEFAULT_DVP_ROLE -> 0x7ec57a8f97b636a4b54633df826b2a4311018996 EnygmaDvp
+      block 21,380,592: RoleRevoked DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      hasRole DEFAULT_ADMIN_ROLE: none of the checked addresses
+      hasRole DEFAULT_OWNER_ROLE: none of the checked addresses
+      hasRole DEFAULT_DVP_ROLE: 0x7ec57a8f97b636a4b54633df826b2a4311018996 (EnygmaDvp)
+   RLS vault 0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795: 3 role events
+      block 21,380,509: RoleGranted DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      block 21,380,509: RoleGranted DEFAULT_DVP_ROLE -> 0x7ec57a8f97b636a4b54633df826b2a4311018996 EnygmaDvp
+      block 21,380,602: RoleRevoked DEFAULT_OWNER_ROLE -> 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8 relayer/deployer
+      hasRole DEFAULT_ADMIN_ROLE: none of the checked addresses
+      hasRole DEFAULT_OWNER_ROLE: none of the checked addresses
+      hasRole DEFAULT_DVP_ROLE: 0x7ec57a8f97b636a4b54633df826b2a4311018996 (EnygmaDvp)
+
+== 3. EnygmaDvp: authorised relayers and registered auditors
+   authorizedRelayers(EnygmaRelay 0x5702…b6c3) = False
+   authorizedRelayers(relayer wallet 0xa5f0…0ac8) = False
+   auditor events on EnygmaDvp: 0
+
+== 4. OwnerMultisig 0xbf099175a241194c38e977735d59ccb22596d775
+   threshold(): 2 of 5 owners: 0x71af09966cbed4434cca97c40fa38b8083548b95, 0x3bffb10f6f17f15164fbc0416f1bc42c56b2c191, 0x548f3d5c4ebf4a403ae57c2b427acbe103872ebb, 0xd04004a3715f8428674a01ffde2069c181d4b0fd, 0x67359d4ed15116fc5d15c96d0f0b049bae34688f
+   proposalCount(): 24
+   #0 block 21,630,040: EnygmaDvp 0x7ec5…8996.registerVault(address,address,uint256,uint256)  executed
+   #1 block 21,680,301: EnygmaDvp 0x7ec5…8996.registerNewVerificationKey(((uint256,uint256),(uint256[2],uint256[2]),(uint256[2],uint256[2]),(uint256[2],uint256[2]),(uint256,uint256)[]))  executed
+   #2 block 21,680,367: EnygmaDvp 0x7ec5…8996.registerNewVerificationKey(((uint256,uint256),(uint256[2],uint256[2]),(uint256[2],uint256[2]),(uint256[2],uint256[2]),(uint256,uint256)[]))  executed
+   #3 block 21,680,439: SharedVaultProxy 0x9c5a…06c2.grantRole(bytes32,address)  executed
+   #4 block 21,804,664: SharedVaultProxy 0x9c5a…06c2.grantRole(bytes32,address)  executed
+   #5 block 22,380,640: SharedVaultProxy 0x9c5a…06c2.0x4f1ef286  executed
+   #6 block 22,489,567: OwnerMultisig 0xbf09…d775.addOwner(address)  executed
+   #7 block 23,072,819: OwnerMultisig 0xbf09…d775.addOwner(address)  executed
+   #8 block 23,073,968: OwnerMultisig 0xbf09…d775.addOwner(address)  not executed
+   #9 block 23,074,012: OwnerMultisig 0xbf09…d775.addOwner(address)  not executed
+   #10 block 23,399,866: SharedVaultProxy 0x9c5a…06c2.0x3659cfe6  executed
+   #11 block 23,399,897: UserRegistryProxy 0xa473…19e9.0x3659cfe6  executed
+   #12 block 25,699,034: UserRegistryProxy 0xa473…19e9.0x4f1ef286  executed
+   #13 block 25,699,218: SharedVaultProxy 0x9c5a…06c2.0x4f1ef286  executed
+   #14 block 25,708,378: SharedVaultProxy 0x9c5a…06c2.grantRole(bytes32,address)  executed
+   #15 block 25,708,460: RlsGasForwarder 0xeb3a…8046.setConfig(address,address,address,address)  executed
+   #16 block 25,714,010: SharedVaultProxy 0x9c5a…06c2.0x4f1ef286  executed
+   #17 block 25,714,075: SharedVaultProxy 0x9c5a…06c2.grantRole(bytes32,address)  executed
+   #18 block 25,714,143: RlsGasForwarder 0xeb3a…8046.setConfig(address,address,address,address)  executed
+   #19 block 25,714,203: EnygmaFeeTable 0x9ac3…2f2f.setActionGas(bytes32[],uint256[])  executed
+   #20 block 25,714,292: EnygmaFeeTable 0x9ac3…2f2f.setFeePaymentGas(uint256)  executed
+   #21 block 25,800,028: SharedVaultProxy 0x9c5a…06c2.grantRole(bytes32,address)  executed
+   #22 block 25,800,038: SharedVaultProxy 0x9c5a…06c2.grantRole(bytes32,address)  executed
+   #23 block 25,800,113: EnygmaRelay 0x5702…b6c3.setTargets(address[],bool)  executed
+   proposals found in the logs: 24; executed: 22
+
+== 5. Events emitted up to the pinned block (explorer log pages)
+   USDr vault 0x1edb224cf8637f92efadaf47ef9e70c044d75584: 4,218 events, first at block 21,380,495
+      Commitment: 1,774
+      EncryptedNote: 1,522
+      Nullifier: 667
+      PartialWithdrawal: 252
+      RoleGranted: 2
+      RoleRevoked: 1
+   RLS vault 0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795: 8,326 events, first at block 21,380,509
+      Commitment: 3,747
+      EncryptedNote: 3,691
+      Nullifier: 829
+      PartialWithdrawal: 56
+      RoleGranted: 2
+      RoleRevoked: 1
+   UserRegistry 0xa473291ffb33e2276f364fae169f03c4406719e9: 1,188 events, first at block 23,212,003
+      UsernameSet: 584
+      UserRegistered: 584
+      AuditorAdded: 7
+      AuditorKeyGiven: 4
+      Upgraded: 3
+      SpendKeysRecorded: 1
+      UserUnregistered: 1
+      AuditorPersonalKeySet: 1
+      OwnershipTransferred: 1
+      ImportClosed: 1
+      Initialized: 1
+
+SHA-256 of every saved file
+   e87aec34af26acde361dcb378cd1fa0381c3c226197d327496845657a80fbbf1  snapshot_enygma2/pinned_block.json
+   dabe0303b1761ea265c334300adb11d893de93347e9ea69fc892e2ff0821f189  snapshot_enygma2/source-registry-implementation.json
+   6edaf6c0a9cbdb69460a8ae1eec1989d6cd35e383a70f3e2dd34e7db3a48b3fc  snapshot_enygma2/registry-entry-my_wallet.json
+   dbbf8b8fd531b513124e4af4df9fae7b5a9a730bc45faa09f6402e5ddf855030  snapshot_enygma2/registry-entry-my_second_wallet.json
+   8680dbaccb5506540c4452e49fd7b69bbb54891384f82804a682cc71281f4c6e  snapshot_enygma2/logs-EnygmaDvp.json
+   90ca1ddd518684ddd8a04076307b449759338e44e11170df9b93baf780644395  snapshot_enygma2/logs-Verifier.json
+   f9c8f12d29a96a70befd40b5a24ea0e31d51e3ffff293eed5a8ab2008fcaaf59  snapshot_enygma2/logs-USDr_vault.json
+   df4835c1faad244d4e10a78a08c22334055f79389eb93f1aede12c4461aa23d6  snapshot_enygma2/logs-RLS_vault.json
+   5f3bf1049de5f6db41ecd28fdd1162f9ba13f3844128cd02808aa545da4fc79a  snapshot_enygma2/logs-OwnerMultisig.json
+   7ce7c360a1855bfa89f9c79aefb95cf9ff655b505e6864785076794c3b2616cf  snapshot_enygma2/logs-UserRegistry.json
+   a84fc3b8e88870df99dd47e860c92eb059b6b805b8a06ef49baa7d148e27a1fd  snapshot_enygma2/raw_rpc_calls.json

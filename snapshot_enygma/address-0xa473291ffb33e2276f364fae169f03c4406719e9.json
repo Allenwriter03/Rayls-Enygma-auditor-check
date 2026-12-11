@@ -1,0 +1,33 @@
+{
+ "block_number_balance_updated_at": 27720691,
+ "coin_balance": "0",
+ "creation_status": "success",
+ "creation_transaction_hash": "0x472504db63c0a47fd71cdb3a1f22caf4510a61ce49d713e42bdadfea70d3f4a9",
+ "creator_address_hash": "0x08Fbf5b9c2FAEB669b9cbdcFE685fF9AFC444Dae",
+ "ens_domain_name": null,
+ "exchange_rate": null,
+ "has_beacon_chain_withdrawals": false,
+ "has_logs": true,
+ "has_token_transfers": false,
+ "has_tokens": false,
+ "has_validated_blocks": false,
+ "hash": "0xA473291FFb33e2276F364fAE169f03c4406719e9",
+ "implementations": [
+  {
+   "address_hash": "0x2b42b07DB605Aea29Ef2768D249cE8d17c4267F4",
+   "name": "UserRegistry"
+  }
+ ],
+ "is_contract": true,
+ "is_scam": false,
+ "is_verified": true,
+ "metadata": null,
+ "name": "UserRegistryProxy",
+ "private_tags": [],
+ "proxy_type": "eip1967",
+ "public_tags": [],
+ "reputation": "ok",
+ "token": null,
+ "watchlist_address_id": null,
+ "watchlist_names": []
+}

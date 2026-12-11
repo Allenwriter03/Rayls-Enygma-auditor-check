@@ -1,0 +1,10 @@
+{
+ "from_block": 0,
+ "to_block": 27808085,
+ "counts": {
+  "Nullifier": 22,
+  "Commitment": 51,
+  "PartialWithdrawal": 3,
+  "EncryptedNote": 48
+ }
+}

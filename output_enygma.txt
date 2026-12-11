@@ -1,0 +1,304 @@
+Enygma Public on the Rayls testnet: what a competitor can read from two payments
+run at 2026-12-10 06:54 UTC, RPC https://testnet-rpc.rayls.com
+chain ID 7295799 (matches Rayls Testnet 7295799)
+all RPC reads pinned to block 27,808,085 (2026-12-10 06:54:02 UTC)
+explorer API reads (decoded views, verified source, counters) are current values at run time
+
+== Payment A shielded payment (shielded RLS gas)
+   tx 0x5ad56fcfac973c512e6e0fff7a7699cb6487b6be28fc6739dd9685b8cf2af87f
+   block 27,751,001 at 2026-12-09 22:13:37 UTC, status success
+   sent by (pays the chain's gas): 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8  = relayer
+   sent to: 0x57029f958917c80db8cce0ab02d380fe9778b6c3  EnygmaRelay
+   gas used 2,619,892; fee 0.125754816 USDr (native)
+   method: relay((address,bytes)[] calls, (uint256,uint256,address,bool,uint256,uint256,bytes32) fee, (uint256,uint256) price, bytes priceSignature)
+      calls ((address,bytes)[]) = [['0x1Edb224cf8637F92efaDAF47Ef9e70C044D75584', '0xaacd552c00000000000000000000000000000000000000000…
+      fee ((uint256,uint256,address,bool,uint256,uint256,bytes32)) = ['1', '0', '0x07e17E17e17E17e17e17e17E17E17E17E17e17EA', 'true', '6104694494380640193206516846105508…
+      price ((uint256,uint256)) = ['1138187322869597878418', '1796854356']
+      priceSignature (bytes) = 0x86745a83451d69e6c8ed54a908ddc0bb21c5b7e8fd4626f5571a9acaae25326448e96c3d6228c995245b37e6f80b44bc23…
+   input size: 7,812 bytes
+   events emitted: 13
+      log 0: SignedRlsRate 0x6769…6f3a  PriceUsed(address indexed signer, uint256 rate, uint256 signedRate, uint256 timestamp)
+         fields: signer address, rate uint256, signedRate uint256, timestamp uint256
+      log 1: Erc20CoinVault 0x1edb…5584  Nullifier(uint256 indexed vaultId, uint256 indexed treeNumber, uint256 indexed nullifier)
+         fields: vaultId uint256, treeNumber uint256, nullifier uint256
+      log 2: Erc20CoinVault 0x1edb…5584  Commitment(uint256 indexed vaultId, uint256 indexed commitment)
+         fields: vaultId uint256, commitment uint256
+      log 3: Erc20CoinVault 0x1edb…5584  Commitment(uint256 indexed vaultId, uint256 indexed commitment)
+         fields: vaultId uint256, commitment uint256
+      log 4: Erc20CoinVault 0x1edb…5584  EncryptedNote(uint256 indexed vaultId, uint256 indexed commitment, bytes ciphertextI, byte
+         fields: vaultId uint256, commitment uint256, ciphertextI bytes, ciphertextII bytes
+      log 5: Erc20CoinVault 0x1edb…5584  EncryptedNote(uint256 indexed vaultId, uint256 indexed commitment, bytes ciphertextI, byte
+         fields: vaultId uint256, commitment uint256, ciphertextI bytes, ciphertextII bytes
+      log 6: Erc20CoinVault 0x97b5…0795  Nullifier(uint256 indexed vaultId, uint256 indexed treeNumber, uint256 indexed nullifier)
+         fields: vaultId uint256, treeNumber uint256, nullifier uint256
+      log 7: Erc20CoinVault 0x97b5…0795  Commitment(uint256 indexed vaultId, uint256 indexed commitment)
+         fields: vaultId uint256, commitment uint256
+      log 8: Erc20CoinVault 0x97b5…0795  Commitment(uint256 indexed vaultId, uint256 indexed commitment)
+         fields: vaultId uint256, commitment uint256
+      log 9: Erc20CoinVault 0x97b5…0795  EncryptedNote(uint256 indexed vaultId, uint256 indexed commitment, bytes ciphertextI, byte
+         fields: vaultId uint256, commitment uint256, ciphertextI bytes, ciphertextII bytes
+      log 10: Erc20CoinVault 0x97b5…0795  EncryptedNote(uint256 indexed vaultId, uint256 indexed commitment, bytes ciphertextI, byte
+         fields: vaultId uint256, commitment uint256, ciphertextI bytes, ciphertextII bytes
+      log 11: ERC1967Proxy 0x07e1…17ea  Transfer(address indexed from, address indexed to, uint256 value)
+         fields: from address, to address, value uint256
+      log 12: EnygmaRelay 0x5702…b6c3  FeeSettled(bytes32 indexed action, address indexed token, uint256 amount, uint256 relayerP
+         fields: action bytes32, token address, amount uint256, relayerPart uint256, treasuryPart uint256
+   token transfers (explorer): 1
+      20.88 RLS  0xa5f0…0Ac8 -> 0x71AF…8B95
+   internal transactions (explorer): 0
+   where each item appears in this transaction's public data:
+      my address         NOT FOUND anywhere
+      receiving address  NOT FOUND anywhere
+      amount 0.5 USDr    NOT FOUND anywhere
+
+== Payment B public payment (public RLS gas)
+   tx 0xf86af57108939dce56a002f891fc5af1aa71d9710153d0d3fa1e287af45e70da
+   block 27,751,760 at 2026-12-09 22:20:32 UTC, status success
+   sent by (pays the chain's gas): 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8  = relayer
+   sent to: 0x57029f958917c80db8cce0ab02d380fe9778b6c3  EnygmaRelay
+   gas used 221,106; fee 0.010613088 USDr (native)
+   method: forward(bytes forwarderCall, (uint256,uint256) price, bytes priceSignature)
+      forwarderCall (bytes) = 0xe207632000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000…
+      price ((uint256,uint256)) = ['1138187322869597878418', '1796854830']
+      priceSignature (bytes) = 0xa8e06c5f8ed48e48e6ea0c9f404eb76ed3be2de1d1aafa08eac947782d2bb83c2bcc7c4af1b188e8e92ec4d5d589bb6151…
+   input size: 1,252 bytes
+   events emitted: 11
+      log 0: SignedRlsRate 0x6769…6f3a  PriceUsed(address indexed signer, uint256 rate, uint256 signedRate, uint256 timestamp)
+         fields: signer address, rate uint256, signedRate uint256, timestamp uint256
+      log 1: ERC1967Proxy 0x07e1…17ea  Approval(address indexed owner, address indexed spender, uint256 value)
+         fields: owner address, spender address, value uint256
+      log 2: ERC1967Proxy 0x07e1…17ea  Transfer(address indexed from, address indexed to, uint256 value)
+         fields: from address, to address, value uint256
+      log 3: USD Rayls 0x0000…0400  Transfer(address indexed from, address indexed to, uint256 value)
+         fields: from address, to address, value uint256
+      log 4: USD Rayls 0x0000…0400  AuthorizationUsed(address indexed authorizer, bytes32 indexed nonce)
+         fields: authorizer address, nonce bytes32
+      log 5: PublicSender 0x2f91…690c  Sent(address indexed token, address indexed from, address indexed to, uint256 amount)
+         fields: token address, from address, to address, amount uint256
+      log 6: ERC1967Proxy 0x07e1…17ea  Transfer(address indexed from, address indexed to, uint256 value)
+         fields: from address, to address, value uint256
+      log 7: ERC1967Proxy 0x07e1…17ea  Transfer(address indexed from, address indexed to, uint256 value)
+         fields: from address, to address, value uint256
+      log 8: ERC1967Proxy 0x07e1…17ea  Transfer(address indexed from, address indexed to, uint256 value)
+         fields: from address, to address, value uint256
+      log 9: RlsGasForwarder 0xeb3a…8046  Relayed(address indexed from, address indexed to, uint256 nonce, address indexed relayer, 
+         fields: from address, to address, nonce uint256, relayer address, fee uint256
+      log 10: RlsGasForwarder 0xeb3a…8046  FeesPaid(address indexed from, uint256 relayerFee, uint256 treasuryFee, address token, uin
+         fields: from address, relayerFee uint256, treasuryFee uint256, token address, tokenFee uint256
+   token transfers (explorer): 5
+      19.32 RLS  0x7d1c…AD69 -> 0xEb3A…8046
+      0.5 USDr  0x7d1c…AD69 -> 0xB1A5…8D79
+      9.96758 RLS  0xEb3A…8046 -> 0xa5f0…0Ac8
+      1.49514 RLS  0xEb3A…8046 -> 0x71AF…8B95
+      7.85728 RLS  0xEb3A…8046 -> 0x7d1c…AD69
+   internal transactions (explorer): 0
+   where each item appears in this transaction's public data:
+      my address         transaction input; event logs (topics, data); token transfers
+      receiving address  transaction input; event logs (topics, data); token transfers
+      amount 0.5 USDr    transaction input; event logs (topics, data); token transfers
+
+== Summary: what a competitor can read
+   A shielded payment (shielded RLS gas)
+      my address         not found
+      receiving address  not found
+      amount 0.5 USDr    not found
+   B public payment (public RLS gas)
+      my address         visible
+      receiving address  visible
+      amount 0.5 USDr    visible
+
+== The Enygma contracts involved, and what they point to (pinned reads)
+   EnygmaRelay 0x57029f958917c80db8cce0ab02d380fe9778b6c3  code 7,926 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+      control functions in ABI (2): setTargets(address[],bool), transferOwnership(address)
+      FORWARDER() = 0xeb3aa5e1e20e29c73148909d8582a41a32d68046
+      NO_NOTE() = 115792089237316195423570985008687907853269984665640564039457584007913129639935
+      RECEIVED() = 115792089237316195423570985008687907853269984665640564039457584007913129639934
+      REGISTRY() = 0xa473291ffb33e2276f364fae169f03c4406719e9
+      SHARED_VAULT() = 0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2
+      owner() = 0xbf099175a241194c38e977735d59ccb22596d775
+   Erc20CoinVault 0x1edb224cf8637f92efadaf47ef9e70c044d75584  code 20,224 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+      control functions in ABI (8): grantRole(bytes32,address), partialWithdraw(uint256[],address,tuple,bytes,bytes), partialWithdrawWithRelayerFee(uint256[],address,tuple,bytes,bytes), renounceRole(bytes32,address), revokeRole(bytes32,address), verifyOwnership(uint256[],tuple), withdraw(uint256[],address,tuple), withdrawV2(uint256[],address,tuple)
+      DEFAULT_ADMIN_ROLE() = 0x0000000000000000000000000000000000000000000000000000000000000000
+      DEFAULT_DVP_ROLE() = 0xc7fe90722707aec742f400ec3786a55e7db95e8737640df85b25f30a15a65f91
+      DEFAULT_OWNER_ROLE() = 0xef9601d24635ad31384c7350515a0fc1278494eeac14501e1be3d265f369a3be
+      MAX_FEE_AMOUNT() = 1000000000000000000000000000000000000
+      VK_ID_DVP_INITIATOR() = 23
+      VK_ID_ERC20_10INPUT() = 6
+      VK_ID_ERC20_JOINSPLIT() = 0
+      VK_ID_ERC20_JOINSPLIT_2INPUT() = 1
+      VK_ID_ERC20_JOINSPLIT_FEE() = 2
+      VK_ID_ERC20_JOINSPLIT_RELAYER() = 3
+      VK_ID_ERC20_USDR() = 4
+      ZERO_VALUE() = 21786163348386038604960770631540184405176086071424084281943739401806009032442
+      currentRoot() = 12766941010255643635414994305170736150350033368442193599691027903295495207377
+      getAssetContractAddress() = 0x0000000000000000000000000000000000000400
+      getHashContractAddress() = 0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f
+      getNumberOfAssetIdentifiers() = 1
+      getRoot() = 12766941010255643635414994305170736150350033368442193599691027903295495207377
+      getTreeId() = 0
+      getVaultId() = 0
+      getVerifierContractAddress() = 0xfa3a53ec650bfd4ca3e8461abce243382a1037af
+      merkleRoot() = 12766941010255643635414994305170736150350033368442193599691027903295495207377
+      poseidonWrapperAddress() = 0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f
+      treeNumber() = 0
+      zkDvpAddress() = 0x7ec57a8f97b636a4b54633df826b2a4311018996
+   Erc20CoinVault 0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795  code 20,224 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+      control functions in ABI (8): grantRole(bytes32,address), partialWithdraw(uint256[],address,tuple,bytes,bytes), partialWithdrawWithRelayerFee(uint256[],address,tuple,bytes,bytes), renounceRole(bytes32,address), revokeRole(bytes32,address), verifyOwnership(uint256[],tuple), withdraw(uint256[],address,tuple), withdrawV2(uint256[],address,tuple)
+      DEFAULT_ADMIN_ROLE() = 0x0000000000000000000000000000000000000000000000000000000000000000
+      DEFAULT_DVP_ROLE() = 0xc7fe90722707aec742f400ec3786a55e7db95e8737640df85b25f30a15a65f91
+      DEFAULT_OWNER_ROLE() = 0xef9601d24635ad31384c7350515a0fc1278494eeac14501e1be3d265f369a3be
+      MAX_FEE_AMOUNT() = 1000000000000000000000000000000000000
+      VK_ID_DVP_INITIATOR() = 23
+      VK_ID_ERC20_10INPUT() = 6
+      VK_ID_ERC20_JOINSPLIT() = 0
+      VK_ID_ERC20_JOINSPLIT_2INPUT() = 1
+      VK_ID_ERC20_JOINSPLIT_FEE() = 2
+      VK_ID_ERC20_JOINSPLIT_RELAYER() = 3
+      VK_ID_ERC20_USDR() = 4
+      ZERO_VALUE() = 21786163348386038604960770631540184405176086071424084281943739401806009032442
+      currentRoot() = 21368434473146457246986766869089031208025555809129607792767541482231762829169
+      getAssetContractAddress() = 0x07e17e17e17e17e17e17e17e17e17e17e17e17ea
+      getHashContractAddress() = 0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f
+      getNumberOfAssetIdentifiers() = 1
+      getRoot() = 21368434473146457246986766869089031208025555809129607792767541482231762829169
+      getTreeId() = 1
+      getVaultId() = 1
+      getVerifierContractAddress() = 0xfa3a53ec650bfd4ca3e8461abce243382a1037af
+      merkleRoot() = 21368434473146457246986766869089031208025555809129607792767541482231762829169
+      poseidonWrapperAddress() = 0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f
+      treeNumber() = 0
+      zkDvpAddress() = 0x7ec57a8f97b636a4b54633df826b2a4311018996
+   RlsGasForwarder 0xeb3aa5e1e20e29c73148909d8582a41a32d68046  code 10,469 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+      control functions in ABI (4): setConfig(address,address,address,address), setTargets(address[],bool), setVaults(address[],uint8), transferOwnership(address)
+      SHARED_VAULT() = 2
+      SINGLE_VAULT() = 1
+      feeTable() = 0x9ac3ea1601b3e1fa587c34f5d5c2442ad3142f2f
+      owner() = 0xbf099175a241194c38e977735d59ccb22596d775
+      relay() = 0x57029f958917c80db8cce0ab02d380fe9778b6c3
+      relayer() = 0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8
+      rls() = 0x07e17e17e17e17e17e17e17e17e17e17e17e17ea
+      treasury() = 0x71af09966cbed4434cca97c40fa38b8083548b95
+      UserRegistryProxy 0xa473291ffb33e2276f364fae169f03c4406719e9  code 170 bytes, created by 0x08Fbf5b9c2FAEB669b9cbdcFE685fF9AFC444Dae, verified
+      SharedVaultProxy 0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2  code 170 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+      OwnerMultisig 0xbf099175a241194c38e977735d59ccb22596d775  code 4,373 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+         control functions in ABI (3): addOwner(address), removeOwner(address), revoke(uint256)
+         owners() = ['0x71af09966cbed4434cca97c40fa38b8083548b95', '0x3bffb10f6f17f15164fbc0416f1bc42c56b2c191', '0x548f3d5c4ebf4a403ae57c2b427acbe103872ebb', '0xd04004a3715f8428674a01ffde2069c181d4b0fd', '0x67359d4ed15116fc5d15c96d0f0b049bae34688f']
+         proposalCount() = 24
+         threshold() = 2
+      USD Rayls 0x0000000000000000000000000000000000000400  code 1 bytes, no verified ABI
+      PoseidonWrapper 0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f  code 687 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+      Verifier 0xfa3a53ec650bfd4ca3e8461abce243382a1037af  code 4,652 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+         control functions in ABI (3): grantRole(bytes32,address), renounceRole(bytes32,address), revokeRole(bytes32,address)
+         DEFAULT_ADMIN_ROLE() = 0x0000000000000000000000000000000000000000000000000000000000000000
+         DEFAULT_OWNER_ROLE() = 0xef9601d24635ad31384c7350515a0fc1278494eeac14501e1be3d265f369a3be
+      EnygmaDvp 0x7ec57a8f97b636a4b54633df826b2a4311018996  code 23,235 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+         control functions in ABI (11): grantRole(bytes32,address), registerAssetGroup(address,string,bool,uint256), registerAuditor(uint256,uint256,uint256[2]), renounceRole(bytes32,address), revokeRole(bytes32,address), setRelayerFixedFee(uint256), setUsdrFeeVaultId(uint256), setUsdrFixedFee(uint256), setUsdrTokenId(uint256), submitPartialSettlement(tuple,uint256,uint256,uint256), unregisterAuditor(uint256)
+         DEFAULT_ADMIN_ROLE() = 0x0000000000000000000000000000000000000000000000000000000000000000
+         DEFAULT_OWNER_ROLE() = 0xef9601d24635ad31384c7350515a0fc1278494eeac14501e1be3d265f369a3be
+         MAX_SWAP_DURATION() = 2592000
+         MIN_SWAP_DURATION() = 900
+         enygmaVault() = 0x0000000000000000000000000000000000000000
+         erc1155Vault() = 0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2
+         erc20Vault() = 0x1edb224cf8637f92efadaf47ef9e70c044d75584
+         erc721Vault() = 0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795
+         hashContractAddress() = 0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f
+         relayerFixedFeeAmount() = 0
+         usdrFeeVaultId() = 0
+         usdrFeeVaultSet() = False
+         usdrFixedFeeAmount() = 0
+         usdrTokenId() = 0
+         verifierContractAddress() = 0xfa3a53ec650bfd4ca3e8461abce243382a1037af
+      ERC1967Proxy 0x07e17e17e17e17e17e17e17e17e17e17e17e17ea  code 122 bytes, verified
+      EnygmaFeeTable 0x9ac3ea1601b3e1fa587c34f5d5c2442ad3142f2f  code 5,366 bytes, created by 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8, verified
+         control functions in ABI (10): renounceOwnership(), setActionGas(bytes32[],uint256[]), setCommissionBps(uint256), setFeePaymentGas(uint256), setForwardOverhead(uint256), setGasRate(address), setMinGasPrice(uint256), setToken(address,tuple), setTokenFeeBps(uint256), transferOwnership(address)
+         BPS() = 10000
+         MAX_COMMISSION_BPS() = 5000
+         MAX_GAS() = 10000000
+         MAX_MIN_GAS_PRICE() = 1000000000000
+         MAX_TOKEN_FEE_BPS() = 100
+         RATE_SCALE() = 1000000000000000000
+         RLS() = 0x07e17e17e17e17e17e17e17e17e17e17e17e17ea
+         commissionBps() = 1500
+         feePaymentGas() = 1300000
+         forwardOverhead() = 150000
+         gasRate() = 0x6769a5a6f405861f4493ec8dffedd13ad1a56f3a
+         minGasPrice() = 48000000000
+         owner() = 0xbf099175a241194c38e977735d59ccb22596d775
+         params() = (reverted)
+         tokenFeeBps() = 25
+      0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8  ordinary wallet (no code)
+      0x71af09966cbed4434cca97c40fa38b8083548b95  ordinary wallet (no code)
+
+== Activity up to the pinned block (event counts from logs)
+   Erc20CoinVault 0x1edb224cf8637f92efadaf47ef9e70c044d75584: 26 events from block 0 to 27,808,085
+      Commitment: 10
+      EncryptedNote: 8
+      Nullifier: 6
+      PartialWithdrawal: 2
+   Erc20CoinVault 0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795: 124 events from block 0 to 27,808,085
+      Commitment: 51
+      EncryptedNote: 48
+      Nullifier: 22
+      PartialWithdrawal: 3
+   UserRegistryProxy 0xa473291ffb33e2276f364fae169f03c4406719e9: 16 events from block 0 to 27,808,085
+      0x1a474a7a: 8
+      0x74d8e560: 8
+
+== Explorer counters (current values, not pinned)
+   EnygmaRelay 0x5702…b6c3: transactions 708, token transfers 258
+   Erc20CoinVault 0x1edb…5584: transactions 1162, token transfers 1374
+   Erc20CoinVault 0x97b5…0795: transactions 2214, token transfers 2201
+   RlsGasForwarder 0xeb3a…8046: transactions 7, token transfers 1040
+
+SHA-256 of every saved file
+   8e520f066f54ae66dd08bf2bd79c7b90d1e880d1788a3d01a4dedb9eb3312118  snapshot_enygma/pinned_block.json
+   815ed2d51358e5707e6579b554799ca81777ebb9432c99d9ed395c8a64a2a713  snapshot_enygma/tx-A.json
+   559802b3a616a5ba5ad0b20bb07eced431fb59df7c50b7a287365b71dd4e72aa  snapshot_enygma/receipt-A.json
+   2724e8fc594af8dc9b79a0f586cce82a254fc1dec799bbdc98de8f02d185d0a3  snapshot_enygma/source-0x57029f958917c80db8cce0ab02d380fe9778b6c3.json
+   22cdcdf42210aaa56f00e7e09ca63b0ff7e6c4d499875b915c7d2848e8e2627a  snapshot_enygma/address-0x57029f958917c80db8cce0ab02d380fe9778b6c3.json
+   b898ae8a3b18980992ad0c7d1743166e9f62462e2378cbba2047b5d3556ab25e  snapshot_enygma/explorer-tx-A.json
+   fc03a55a6ee896dfc0ba76f443f8f2188e0b46068988e96668c868c144d15a5c  snapshot_enygma/explorer-transfers-A.json
+   4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  snapshot_enygma/explorer-internal-A.json
+   6ada48df66065843beb81342b69b3c3175112e13002e5f9b1c2f4969cb95e068  snapshot_enygma/explorer-logs-A.json
+   4c4260fd324238032f0011222727bc71f68ee36b0da1161af9e4b035ab3542c6  snapshot_enygma/source-0x6769a5a6f405861f4493ec8dffedd13ad1a56f3a.json
+   cb58002eecb681494379c85af8aad6bab4e4edaa9ab8d3bac1d5fad96a57a6c0  snapshot_enygma/address-0x6769a5a6f405861f4493ec8dffedd13ad1a56f3a.json
+   ca5c276755e7a220e3f2b840bf549b4c3be2a3ad2e4f991dbb5a2481679500ba  snapshot_enygma/source-0x1edb224cf8637f92efadaf47ef9e70c044d75584.json
+   71a9629b8b8f6e6e5dfdc115d318cd4be207c5448d5552a3b9664a3acf862fb5  snapshot_enygma/address-0x1edb224cf8637f92efadaf47ef9e70c044d75584.json
+   9ad5701c97d101ee637b80ecbc41b5251f0bc8021711614481633cdd6de4fc30  snapshot_enygma/source-0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795.json
+   12471fa7a22bae4f9f764597f378f7ed5a48e956e7381df1a401bbbc09d07359  snapshot_enygma/address-0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795.json
+   028d3e0442da7cc009e3f716558b6c94f7b0033a891b70345b8aceb0f11e7a61  snapshot_enygma/source-0x07e17e17e17e17e17e17e17e17e17e17e17e17ea.json
+   9cda2dda6858990944a8ea509e3ca872e116f2b9cc2f2bd0805492bf616924df  snapshot_enygma/address-0x07e17e17e17e17e17e17e17e17e17e17e17e17ea.json
+   0e69f7572fe84dd3354e8285555cc5a8f81f6bb6e6534b775f23c33951097b3e  snapshot_enygma/tx-B.json
+   0be7238627c13ec3bba89ad5571f3e0ec1998c58d64167af567e4dfb1bb22996  snapshot_enygma/receipt-B.json
+   fd2734daac2880898985b6e744c656da4dd388a7b8703b536431246597d8c1ee  snapshot_enygma/explorer-tx-B.json
+   068837a813cd29fea6064fae5e48d292da0e56096c265b6d2867a1a8bc8ff549  snapshot_enygma/explorer-transfers-B.json
+   4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  snapshot_enygma/explorer-internal-B.json
+   262f2aa5fa713d09bf1050c2b8b49adf8a86fbba232b913b55a0f131bc76e05f  snapshot_enygma/explorer-logs-B.json
+   b7fb5e7bd2947ba9c304f70b4e7c6da7e42da6fecbf0d4527ae79d1b3125433f  snapshot_enygma/source-0x0000000000000000000000000000000000000400.json
+   178687821182552d28c8cf0e9736127fc1dd1d013f451b5c2f95068b8fa616f1  snapshot_enygma/address-0x0000000000000000000000000000000000000400.json
+   fdaa036aa810844863e90ae6beb41c4883ebc6c055a328f627473b1b496a1114  snapshot_enygma/source-0x2f91e71ea5636e96f7b78807beb3135a82eb690c.json
+   29ab7835c82bf1a7fd2eba5fab48efb8e578f2a1a0480ab13a181f77de9296e0  snapshot_enygma/address-0x2f91e71ea5636e96f7b78807beb3135a82eb690c.json
+   01c55aa06d1cdc73a789d18c71146e2057ed8a4351983e88ae275814620e36e2  snapshot_enygma/source-0xeb3aa5e1e20e29c73148909d8582a41a32d68046.json
+   8dd752e6518c07e42fb890f70bacf2c3fdf53e4de2746b61c1fbb12155bbb2e3  snapshot_enygma/address-0xeb3aa5e1e20e29c73148909d8582a41a32d68046.json
+   e5bc881fda04157790a41ffb6a62c69c1fe85731de99f0fbfe3b1decce26bce7  snapshot_enygma/source-0xa473291ffb33e2276f364fae169f03c4406719e9.json
+   65e0cbe55228d53f7a08df88370c8fb2132024f7e1fc531bf0535a58852ba15e  snapshot_enygma/address-0xa473291ffb33e2276f364fae169f03c4406719e9.json
+   d20610aac92a748aa1ca93e7978f663b89cff3dae14d6f81ea2eaad14c8f3877  snapshot_enygma/source-0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2.json
+   d95e529754c9906dd91735706c73ca6818bb5e326d25528a858806f2a994c6fd  snapshot_enygma/address-0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2.json
+   4a70ffb079bb92b50c52d96e7fc2bbdc346685ad3a1d42c8e0502915be131c2f  snapshot_enygma/source-0xbf099175a241194c38e977735d59ccb22596d775.json
+   f74c86b1cf8b021e22b6f8180e4ef61cf0365ec8f24abeca9b34f50621c0fd13  snapshot_enygma/address-0xbf099175a241194c38e977735d59ccb22596d775.json
+   36e79170e02ce3ed83ffa48c998e264aadb8e968a444f8c38a692625467faf43  snapshot_enygma/source-0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f.json
+   69d9b5c7ef5b1c76a3054aff8e9726770e6b0805491a75c8dfb52b803b900327  snapshot_enygma/address-0x0bc72bf5dd894164f7cc8f8b92c78eb7d2156f3f.json
+   fe998083cbdee1b449618044f86e451bb5b47743f73c0b914e3ed3822b383c6d  snapshot_enygma/source-0xfa3a53ec650bfd4ca3e8461abce243382a1037af.json
+   19a51128aa53c99f4838e34c77fc23e792d11685d81fe63844b29d838fa07427  snapshot_enygma/address-0xfa3a53ec650bfd4ca3e8461abce243382a1037af.json
+   503f8d64e8f950f87277f70c02f1a261c9436f44f6bc45a93a08144d83055731  snapshot_enygma/source-0x7ec57a8f97b636a4b54633df826b2a4311018996.json
+   b0e90547f3c6a8af168b3a6a7fe70ec89b634f5c6c0479360e892fe9ac3b70ff  snapshot_enygma/address-0x7ec57a8f97b636a4b54633df826b2a4311018996.json
+   583c58e276b0464734fcbd3cb7a0b37c892bc2393bf75d07c1bba3a45daef72d  snapshot_enygma/source-0x9ac3ea1601b3e1fa587c34f5d5c2442ad3142f2f.json
+   698cc8bd4224ff9f4ebd6136114a0b5dbee59d0b268ea4cf66c8c22cf96f3a29  snapshot_enygma/address-0x9ac3ea1601b3e1fa587c34f5d5c2442ad3142f2f.json
+   171e9cd8f6f0bb2ec0c836e3c7aa68ac63bcef39cc65a6e6d2d799b9669c4ee6  snapshot_enygma/event-counts-0x1edb224cf8637f92efadaf47ef9e70c044d75584.json
+   3097ee93357b24050e97300e8755eb0352629cf4488ffdfa561788ca63c803d2  snapshot_enygma/event-counts-0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795.json
+   858065a75b2fab31a3b740e64a7d42ce80fb1fec01dec010f0cdf6d310d8ee90  snapshot_enygma/event-counts-0xa473291ffb33e2276f364fae169f03c4406719e9.json
+   abfa3555dfacc3e7a760e7a9bd0154c27f9bdb5cdab526763ec92f2286ed84c8  snapshot_enygma/counters-0x57029f958917c80db8cce0ab02d380fe9778b6c3.json
+   b96c6b7837bb976255d2f7ba9b2cae95743f98572f7a4dcfd0fb405e6f72b87d  snapshot_enygma/counters-0x1edb224cf8637f92efadaf47ef9e70c044d75584.json
+   b19f1ed39222cfea49e7f9723ba5911f10c90ca0a43f019322ced871f990e5d5  snapshot_enygma/counters-0x97b5d78dbe06d8c8c843f87b5aa2d8587b890795.json
+   72889d833b3bb4c2dca4e412a20eeee2b1fd370698c63e20d10812f3526626bc  snapshot_enygma/counters-0xeb3aa5e1e20e29c73148909d8582a41a32d68046.json
+   6b9766d6e421f1f5d3a50fa3e5730bc17b9280b238fe0d200d135b4a00e0b9b9  snapshot_enygma/raw_rpc_calls.json
