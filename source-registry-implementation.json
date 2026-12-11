@@ -1,0 +1,1317 @@
+{
+ "constructor_args": "0x000000000000000000000000eb3aa5e1e20e29c73148909d8582a41a32d6804600000000000000000000000012b6640048deb2e8ffda4bc10bb2a640b70eca6d",
+ "is_partially_verified": false,
+ "is_changed_bytecode": false,
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "trustedForwarder",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "previousForwarder",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "AlreadyAdded",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "AlreadyAuditor",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "AlreadyRegistered",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "AuditorPublicKeyAlreadySet",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "AuditorPublicKeyNotSet",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ImportNotOpen",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "index",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "length",
+     "type": "uint256"
+    }
+   ],
+   "name": "IndexOutOfRange",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "required",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "provided",
+     "type": "uint256"
+    }
+   ],
+   "name": "InsufficientFee",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "got",
+     "type": "uint256"
+    }
+   ],
+   "name": "InvalidAesAuditCtLength",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "got",
+     "type": "uint256"
+    }
+   ],
+   "name": "InvalidAuditorPublicKeyLength",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "got",
+     "type": "uint256"
+    }
+   ],
+   "name": "InvalidMlKemAuditCtLength",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidOwner",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "got",
+     "type": "uint256"
+    }
+   ],
+   "name": "InvalidPersonalKeyLength",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "got",
+     "type": "uint256"
+    }
+   ],
+   "name": "InvalidPkViewLength",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "string",
+     "name": "username",
+     "type": "string"
+    }
+   ],
+   "name": "InvalidUsername",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NoAuditor",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "NoPersonalKey",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "NotAdded",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "caller",
+     "type": "address"
+    }
+   ],
+   "name": "NotAuditor",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotOwner",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "NotRegistered",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "pkSpend",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "owner",
+     "type": "address"
+    }
+   ],
+   "name": "SpendKeyTaken",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "string",
+     "name": "username",
+     "type": "string"
+    },
+    {
+     "internalType": "address",
+     "name": "owner",
+     "type": "address"
+    }
+   ],
+   "name": "UsernameTaken",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "WithdrawFailed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroAddress",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "previousAdmin",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "newAdmin",
+     "type": "address"
+    }
+   ],
+   "name": "AdminChanged",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "by",
+     "type": "address"
+    }
+   ],
+   "name": "AuditorAdded",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "by",
+     "type": "address"
+    }
+   ],
+   "name": "AuditorKeyGiven",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "AuditorPersonalKeySet",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "auditor",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes",
+     "name": "publicKey",
+     "type": "bytes"
+    }
+   ],
+   "name": "AuditorPublicKeySet",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "beacon",
+     "type": "address"
+    }
+   ],
+   "name": "BeaconUpgraded",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "FeesWithdrawn",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [],
+   "name": "ImportClosed",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "uint8",
+     "name": "version",
+     "type": "uint8"
+    }
+   ],
+   "name": "Initialized",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "previousOwner",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "newOwner",
+     "type": "address"
+    }
+   ],
+   "name": "OwnershipTransferred",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "oldFee",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "newFee",
+     "type": "uint256"
+    }
+   ],
+   "name": "RegistrationFeeUpdated",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "from",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "to",
+     "type": "uint256"
+    }
+   ],
+   "name": "SpendKeysRecorded",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "implementation",
+     "type": "address"
+    }
+   ],
+   "name": "Upgraded",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "pkSpend",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes",
+     "name": "pkView",
+     "type": "bytes"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes",
+     "name": "mlKemAuditCt",
+     "type": "bytes"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes",
+     "name": "aesAuditCt",
+     "type": "bytes"
+    }
+   ],
+   "name": "UserRegistered",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "UserUnregistered",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "string",
+     "name": "username",
+     "type": "string"
+    }
+   ],
+   "name": "UsernameSet",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "addAuditor",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "auditorPublicKey",
+   "outputs": [
+    {
+     "internalType": "bytes",
+     "name": "",
+     "type": "bytes"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "closeImport",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getAllUsers",
+   "outputs": [
+    {
+     "internalType": "address[]",
+     "name": "",
+     "type": "address[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "getAuditCiphertexts",
+   "outputs": [
+    {
+     "internalType": "bytes",
+     "name": "mlKemAuditCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "aesAuditCt",
+     "type": "bytes"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getAuditorAccounts",
+   "outputs": [
+    {
+     "internalType": "address[]",
+     "name": "",
+     "type": "address[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "getAuditorEntry",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "active",
+     "type": "bool"
+    },
+    {
+     "internalType": "bytes",
+     "name": "personalKey",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyAesCt",
+     "type": "bytes"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "getKeys",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "pkSpend",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes",
+     "name": "pkView",
+     "type": "bytes"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "index",
+     "type": "uint256"
+    }
+   ],
+   "name": "getUserAt",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getUserCount",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "getUserIndex",
+   "outputs": [
+    {
+     "internalType": "uint32",
+     "name": "",
+     "type": "uint32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address[]",
+     "name": "users",
+     "type": "address[]"
+    }
+   ],
+   "name": "getUsernames",
+   "outputs": [
+    {
+     "internalType": "string[]",
+     "name": "names",
+     "type": "string[]"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyAesCt",
+     "type": "bytes"
+    }
+   ],
+   "name": "giveAuditorKey",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "personalKey",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyAesCt",
+     "type": "bytes"
+    }
+   ],
+   "name": "importAuditor",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "importOpen",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "pkSpend",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes",
+     "name": "pkView",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "mlKemAuditCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "aesAuditCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "string",
+     "name": "username",
+     "type": "string"
+    }
+   ],
+   "name": "importUser",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes",
+     "name": "auditorPk",
+     "type": "bytes"
+    },
+    {
+     "internalType": "address",
+     "name": "firstAuditor",
+     "type": "address"
+    }
+   ],
+   "name": "initialize",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "name": "isAuditor",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "isRegistered",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "forwarder",
+     "type": "address"
+    }
+   ],
+   "name": "isTrustedForwarder",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "owner",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "string",
+     "name": "username",
+     "type": "string"
+    }
+   ],
+   "name": "ownerOfUsername",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "proxiableUUID",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "from",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "count",
+     "type": "uint256"
+    }
+   ],
+   "name": "recordSpendKeys",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "pkSpend",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes",
+     "name": "pkView",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "mlKemAuditCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "aesAuditCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "string",
+     "name": "username",
+     "type": "string"
+    }
+   ],
+   "name": "register",
+   "outputs": [],
+   "stateMutability": "payable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "registrationFee",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes",
+     "name": "auditorPk",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "personalKey",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyCt",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "keyAesCt",
+     "type": "bytes"
+    }
+   ],
+   "name": "setAuditorPublicKey",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes",
+     "name": "personalKey",
+     "type": "bytes"
+    }
+   ],
+   "name": "setPersonalKey",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "fee",
+     "type": "uint256"
+    }
+   ],
+   "name": "setRegistrationFee",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "string",
+     "name": "username",
+     "type": "string"
+    }
+   ],
+   "name": "setUsername",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "pkSpend",
+     "type": "uint256"
+    }
+   ],
+   "name": "spendKeyOwner",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newOwner",
+     "type": "address"
+    }
+   ],
+   "name": "transferOwnership",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "unregister",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newImplementation",
+     "type": "address"
+    }
+   ],
+   "name": "upgradeTo",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newImplementation",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "data",
+     "type": "bytes"
+    }
+   ],
+   "name": "upgradeToAndCall",
+   "outputs": [],
+   "stateMutability": "payable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "user",
+     "type": "address"
+    }
+   ],
+   "name": "usernameOf",
+   "outputs": [
+    {
+     "internalType": "string",
+     "name": "",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "withdrawFees",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "conflicting_implementations": null,
+ "certified": false,
+ "additional_sources": [
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/utils/Context.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.4) (utils/Context.sol)\n\npragma solidity ^0.8.0;\n\n/**\n * @dev Provides information about the current execution context, including the\n * sender of the transaction and its data. While these are generally available\n * via msg.sender and msg.data, they should not be accessed in such a direct\n * manner, since when dealing with meta-transactions the account sending and\n * paying for execution may not be the actual sender (as far as an application\n * is concerned).\n *\n * This contract is only required for intermediate, library-like contracts.\n */\nabstract contract Context {\n    function _msgSender() internal view virtual returns (address) {\n        return msg.sender;\n    }\n\n    function _msgData() internal view virtual returns (bytes calldata) {\n        return msg.data;\n    }\n\n    function _contextSuffixLength() internal view virtual returns (uint256) {\n        return 0;\n    }\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/interfaces/IERC1967.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.0) (interfaces/IERC1967.sol)\n\npragma solidity ^0.8.0;\n\n/**\n * @dev ERC-1967: Proxy Storage Slots. This interface contains the events defined in the ERC.\n *\n * _Available since v4.8.3._\n */\ninterface IERC1967 {\n    /**\n     * @dev Emitted when the implementation is upgraded.\n     */\n    event Upgraded(address indexed implementation);\n\n    /**\n     * @dev Emitted when the admin account has changed.\n     */\n    event AdminChanged(address previousAdmin, address newAdmin);\n\n    /**\n     * @dev Emitted when the beacon is changed.\n     */\n    event BeaconUpgraded(address indexed beacon);\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/interfaces/draft-IERC1822.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.5.0) (interfaces/draft-IERC1822.sol)\n\npragma solidity ^0.8.0;\n\n/**\n * @dev ERC1822: Universal Upgradeable Proxy Standard (UUPS) documents a method for upgradeability through a simplified\n * proxy whose upgrades are fully controlled by the current implementation.\n */\ninterface IERC1822Proxiable {\n    /**\n     * @dev Returns the storage slot that the proxiable contract assumes is being used to store the implementation\n     * address.\n     *\n     * IMPORTANT: A proxy pointing at a proxiable contract should not be considered proxiable itself, because this risks\n     * bricking a proxy that upgrades to it, by delegating to itself until out of gas. Thus it is critical that this\n     * function revert if invoked through a proxy.\n     */\n    function proxiableUUID() external view returns (bytes32);\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/metatx/ERC2771Context.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.4) (metatx/ERC2771Context.sol)\n\npragma solidity ^0.8.9;\n\nimport \"../utils/Context.sol\";\n\n/**\n * @dev Context variant with ERC2771 support.\n *\n * WARNING: The usage of `delegatecall` in this contract is dangerous and may result in context corruption.\n * Any forwarded request to this contract triggering a `delegatecall` to itself will result in an invalid {_msgSender}\n * recovery.\n */\nabstract contract ERC2771Context is Context {\n    /// @custom:oz-upgrades-unsafe-allow state-variable-immutable\n    address private immutable _trustedForwarder;\n\n    /// @custom:oz-upgrades-unsafe-allow constructor\n    constructor(address trustedForwarder) {\n        _trustedForwarder = trustedForwarder;\n    }\n\n    function isTrustedForwarder(address forwarder) public view virtual returns (bool) {\n        return forwarder == _trustedForwarder;\n    }\n\n    function _msgSender() internal view virtual override returns (address) {\n        uint256 calldataLength = msg.data.length;\n        uint256 contextSuffixLength = _contextSuffixLength();\n        if (isTrustedForwarder(msg.sender) && calldataLength >= contextSuffixLength) {\n            return address(bytes20(msg.data[calldataLength - contextSuffixLength:]));\n        } else {\n            return super._msgSender();\n        }\n    }\n\n    function _msgData() internal view virtual override returns (bytes calldata) {\n        uint256 calldataLength = msg.data.length;\n        uint256 contextSuffixLength = _contextSuffixLength();\n        if (isTrustedForwarder(msg.sender) && calldataLength >= contextSuffixLength) {\n            return msg.data[:calldataLength - contextSuffixLength];\n        } else {\n            return super._msgData();\n        }\n    }\n\n    /**\n     * @dev ERC-2771 specifies the context as being a single address (20 bytes).\n     */\n    function _contextSuffixLength() internal view virtual override returns (uint256) {\n        return 20;\n    }\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/proxy/ERC1967/ERC1967Upgrade.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.0) (proxy/ERC1967/ERC1967Upgrade.sol)\n\npragma solidity ^0.8.2;\n\nimport \"../beacon/IBeacon.sol\";\nimport \"../../interfaces/IERC1967.sol\";\nimport \"../../interfaces/draft-IERC1822.sol\";\nimport \"../../utils/Address.sol\";\nimport \"../../utils/StorageSlot.sol\";\n\n/**\n * @dev This abstract contract provides getters and event emitting update functions for\n * https://eips.ethereum.org/EIPS/eip-1967[EIP1967] slots.\n *\n * _Available since v4.1._\n */\nabstract contract ERC1967Upgrade is IERC1967 {\n    // This is the keccak-256 hash of \"eip1967.proxy.rollback\" subtracted by 1\n    bytes32 private constant _ROLLBACK_SLOT = 0x4910fdfa16fed3260ed0e7147f7cc6da11a60208b5b9406d12a635614ffd9143;\n\n    /**\n     * @dev Storage slot with the address of the current implementation.\n     * This is the keccak-256 hash of \"eip1967.proxy.implementation\" subtracted by 1, and is\n     * validated in the constructor.\n     */\n    bytes32 internal constant _IMPLEMENTATION_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;\n\n    /**\n     * @dev Returns the current implementation address.\n     */\n    function _getImplementation() internal view returns (address) {\n        return StorageSlot.getAddressSlot(_IMPLEMENTATION_SLOT).value;\n    }\n\n    /**\n     * @dev Stores a new address in the EIP1967 implementation slot.\n     */\n    function _setImplementation(address newImplementation) private {\n        require(Address.isContract(newImplementation), \"ERC1967: new implementation is not a contract\");\n        StorageSlot.getAddressSlot(_IMPLEMENTATION_SLOT).value = newImplementation;\n    }\n\n    /**\n     * @dev Perform implementation upgrade\n     *\n     * Emits an {Upgraded} event.\n     */\n    function _upgradeTo(address newImplementation) internal {\n        _setImplementation(newImplementation);\n        emit Upgraded(newImplementation);\n    }\n\n    /**\n     * @dev Perform implementation upgrade with additional setup call.\n     *\n     * Emits an {Upgraded} event.\n     */\n    function _upgradeToAndCall(address newImplementation, bytes memory data, bool forceCall) internal {\n        _upgradeTo(newImplementation);\n        if (data.length > 0 || forceCall) {\n            Address.functionDelegateCall(newImplementation, data);\n        }\n    }\n\n    /**\n     * @dev Perform implementation upgrade with security checks for UUPS proxies, and additional setup call.\n     *\n     * Emits an {Upgraded} event.\n     */\n    function _upgradeToAndCallUUPS(address newImplementation, bytes memory data, bool forceCall) internal {\n        // Upgrades from old implementations will perform a rollback test. This test requires the new\n        // implementation to upgrade back to the old, non-ERC1822 compliant, implementation. Removing\n        // this special case will break upgrade paths from old UUPS implementation to new ones.\n        if (StorageSlot.getBooleanSlot(_ROLLBACK_SLOT).value) {\n            _setImplementation(newImplementation);\n        } else {\n            try IERC1822Proxiable(newImplementation).proxiableUUID() returns (bytes32 slot) {\n                require(slot == _IMPLEMENTATION_SLOT, \"ERC1967Upgrade: unsupported proxiableUUID\");\n            } catch {\n                revert(\"ERC1967Upgrade: new implementation is not UUPS\");\n            }\n            _upgradeToAndCall(newImplementation, data, forceCall);\n        }\n    }\n\n    /**\n     * @dev Storage slot with the admin of the contract.\n     * This is the keccak-256 hash of \"eip1967.proxy.admin\" subtracted by 1, and is\n     * validated in the constructor.\n     */\n    bytes32 internal constant _ADMIN_SLOT = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;\n\n    /**\n     * @dev Returns the current admin.\n     */\n    function _getAdmin() internal view returns (address) {\n        return StorageSlot.getAddressSlot(_ADMIN_SLOT).value;\n    }\n\n    /**\n     * @dev Stores a new address in the EIP1967 admin slot.\n     */\n    function _setAdmin(address newAdmin) private {\n        require(newAdmin != address(0), \"ERC1967: new admin is the zero address\");\n        StorageSlot.getAddressSlot(_ADMIN_SLOT).value = newAdmin;\n    }\n\n    /**\n     * @dev Changes the admin of the proxy.\n     *\n     * Emits an {AdminChanged} event.\n     */\n    function _changeAdmin(address newAdmin) internal {\n        emit AdminChanged(_getAdmin(), newAdmin);\n        _setAdmin(newAdmin);\n    }\n\n    /**\n     * @dev The storage slot of the UpgradeableBeacon contract which defines the implementation for this proxy.\n     * This is bytes32(uint256(keccak256('eip1967.proxy.beacon')) - 1)) and is validated in the constructor.\n     */\n    bytes32 internal constant _BEACON_SLOT = 0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50;\n\n    /**\n     * @dev Returns the current beacon.\n     */\n    function _getBeacon() internal view returns (address) {\n        return StorageSlot.getAddressSlot(_BEACON_SLOT).value;\n    }\n\n    /**\n     * @dev Stores a new beacon in the EIP1967 beacon slot.\n     */\n    function _setBeacon(address newBeacon) private {\n        require(Address.isContract(newBeacon), \"ERC1967: new beacon is not a contract\");\n        require(\n            Address.isContract(IBeacon(newBeacon).implementation()),\n            \"ERC1967: beacon implementation is not a contract\"\n        );\n        StorageSlot.getAddressSlot(_BEACON_SLOT).value = newBeacon;\n    }\n\n    /**\n     * @dev Perform beacon upgrade with additional setup call. Note: This upgrades the address of the beacon, it does\n     * not upgrade the implementation contained in the beacon (see {UpgradeableBeacon-_setImplementation} for that).\n     *\n     * Emits a {BeaconUpgraded} event.\n     */\n    function _upgradeBeaconToAndCall(address newBeacon, bytes memory data, bool forceCall) internal {\n        _setBeacon(newBeacon);\n        emit BeaconUpgraded(newBeacon);\n        if (data.length > 0 || forceCall) {\n            Address.functionDelegateCall(IBeacon(newBeacon).implementation(), data);\n        }\n    }\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/proxy/beacon/IBeacon.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts v4.4.1 (proxy/beacon/IBeacon.sol)\n\npragma solidity ^0.8.0;\n\n/**\n * @dev This is the interface that {BeaconProxy} expects of its beacon.\n */\ninterface IBeacon {\n    /**\n     * @dev Must return an address that can be used as a delegate call target.\n     *\n     * {BeaconProxy} will check that this address is a contract.\n     */\n    function implementation() external view returns (address);\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/proxy/utils/Initializable.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.0) (proxy/utils/Initializable.sol)\n\npragma solidity ^0.8.2;\n\nimport \"../../utils/Address.sol\";\n\n/**\n * @dev This is a base contract to aid in writing upgradeable contracts, or any kind of contract that will be deployed\n * behind a proxy. Since proxied contracts do not make use of a constructor, it's common to move constructor logic to an\n * external initializer function, usually called `initialize`. It then becomes necessary to protect this initializer\n * function so it can only be called once. The {initializer} modifier provided by this contract will have this effect.\n *\n * The initialization functions use a version number. Once a version number is used, it is consumed and cannot be\n * reused. This mechanism prevents re-execution of each \"step\" but allows the creation of new initialization steps in\n * case an upgrade adds a module that needs to be initialized.\n *\n * For example:\n *\n * [.hljs-theme-light.nopadding]\n * ```solidity\n * contract MyToken is ERC20Upgradeable {\n *     function initialize() initializer public {\n *         __ERC20_init(\"MyToken\", \"MTK\");\n *     }\n * }\n *\n * contract MyTokenV2 is MyToken, ERC20PermitUpgradeable {\n *     function initializeV2() reinitializer(2) public {\n *         __ERC20Permit_init(\"MyToken\");\n *     }\n * }\n * ```\n *\n * TIP: To avoid leaving the proxy in an uninitialized state, the initializer function should be called as early as\n * possible by providing the encoded function call as the `_data` argument to {ERC1967Proxy-constructor}.\n *\n * CAUTION: When used with inheritance, manual care must be taken to not invoke a parent initializer twice, or to ensure\n * that all initializers are idempotent. This is not verified automatically as constructors are by Solidity.\n *\n * [CAUTION]\n * ====\n * Avoid leaving a contract uninitialized.\n *\n * An uninitialized contract can be taken over by an attacker. This applies to both a proxy and its implementation\n * contract, which may impact the proxy. To prevent the implementation contract from being used, you should invoke\n * the {_disableInitializers} function in the constructor to automatically lock it when it is deployed:\n *\n * [.hljs-theme-light.nopadding]\n * ```\n * /// @custom:oz-upgrades-unsafe-allow constructor\n * constructor() {\n *     _disableInitializers();\n * }\n * ```\n * ====\n */\nabstract contract Initializable {\n    /**\n     * @dev Indicates that the contract has been initialized.\n     * @custom:oz-retyped-from bool\n     */\n    uint8 private _initialized;\n\n    /**\n     * @dev Indicates that the contract is in the process of being initialized.\n     */\n    bool private _initializing;\n\n    /**\n     * @dev Triggered when the contract has been initialized or reinitialized.\n     */\n    event Initialized(uint8 version);\n\n    /**\n     * @dev A modifier that defines a protected initializer function that can be invoked at most once. In its scope,\n     * `onlyInitializing` functions can be used to initialize parent contracts.\n     *\n     * Similar to `reinitializer(1)`, except that functions marked with `initializer` can be nested in the context of a\n     * constructor.\n     *\n     * Emits an {Initialized} event.\n     */\n    modifier initializer() {\n        bool isTopLevelCall = !_initializing;\n        require(\n            (isTopLevelCall && _initialized < 1) || (!Address.isContract(address(this)) && _initialized == 1),\n            \"Initializable: contract is already initialized\"\n        );\n        _initialized = 1;\n        if (isTopLevelCall) {\n            _initializing = true;\n        }\n        _;\n        if (isTopLevelCall) {\n            _initializing = false;\n            emit Initialized(1);\n        }\n    }\n\n    /**\n     * @dev A modifier that defines a protected reinitializer function that can be invoked at most once, and only if the\n     * contract hasn't been initialized to a greater version before. In its scope, `onlyInitializing` functions can be\n     * used to initialize parent contracts.\n     *\n     * A reinitializer may be used after the original initialization step. This is essential to configure modules that\n     * are added through upgrades and that require initialization.\n     *\n     * When `version` is 1, this modifier is similar to `initializer`, except that functions marked with `reinitializer`\n     * cannot be nested. If one is invoked in the context of another, execution will revert.\n     *\n     * Note that versions can jump in increments greater than 1; this implies that if multiple reinitializers coexist in\n     * a contract, executing them in the right order is up to the developer or operator.\n     *\n     * WARNING: setting the version to 255 will prevent any future reinitialization.\n     *\n     * Emits an {Initialized} event.\n     */\n    modifier reinitializer(uint8 version) {\n        require(!_initializing && _initialized < version, \"Initializable: contract is already initialized\");\n        _initialized = version;\n        _initializing = true;\n        _;\n        _initializing = false;\n        emit Initialized(version);\n    }\n\n    /**\n     * @dev Modifier to protect an initialization function so that it can only be invoked by functions with the\n     * {initializer} and {reinitializer} modifiers, directly or indirectly.\n     */\n    modifier onlyInitializing() {\n        require(_initializing, \"Initializable: contract is not initializing\");\n        _;\n    }\n\n    /**\n     * @dev Locks the contract, preventing any future reinitialization. This cannot be part of an initializer call.\n     * Calling this in the constructor of a contract will prevent that contract from being initialized or reinitialized\n     * to any version. It is recommended to use this to lock implementation contracts that are designed to be called\n     * through proxies.\n     *\n     * Emits an {Initialized} event the first time it is successfully executed.\n     */\n    function _disableInitializers() internal virtual {\n        require(!_initializing, \"Initializable: contract is initializing\");\n        if (_initialized != type(uint8).max) {\n            _initialized = type(uint8).max;\n            emit Initialized(type(uint8).max);\n        }\n    }\n\n    /**\n     * @dev Returns the highest version that has been initialized. See {reinitializer}.\n     */\n    function _getInitializedVersion() internal view returns (uint8) {\n        return _initialized;\n    }\n\n    /**\n     * @dev Returns `true` if the contract is currently initializing. See {onlyInitializing}.\n     */\n    function _isInitializing() internal view returns (bool) {\n        return _initializing;\n    }\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/proxy/utils/UUPSUpgradeable.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.0) (proxy/utils/UUPSUpgradeable.sol)\n\npragma solidity ^0.8.0;\n\nimport \"../../interfaces/draft-IERC1822.sol\";\nimport \"../ERC1967/ERC1967Upgrade.sol\";\n\n/**\n * @dev An upgradeability mechanism designed for UUPS proxies. The functions included here can perform an upgrade of an\n * {ERC1967Proxy}, when this contract is set as the implementation behind such a proxy.\n *\n * A security mechanism ensures that an upgrade does not turn off upgradeability accidentally, although this risk is\n * reinstated if the upgrade retains upgradeability but removes the security mechanism, e.g. by replacing\n * `UUPSUpgradeable` with a custom implementation of upgrades.\n *\n * The {_authorizeUpgrade} function must be overridden to include access restriction to the upgrade mechanism.\n *\n * _Available since v4.1._\n */\nabstract contract UUPSUpgradeable is IERC1822Proxiable, ERC1967Upgrade {\n    /// @custom:oz-upgrades-unsafe-allow state-variable-immutable state-variable-assignment\n    address private immutable __self = address(this);\n\n    /**\n     * @dev Check that the execution is being performed through a delegatecall call and that the execution context is\n     * a proxy contract with an implementation (as defined in ERC1967) pointing to self. This should only be the case\n     * for UUPS and transparent proxies that are using the current contract as their implementation. Execution of a\n     * function through ERC1167 minimal proxies (clones) would not normally pass this test, but is not guaranteed to\n     * fail.\n     */\n    modifier onlyProxy() {\n        require(address(this) != __self, \"Function must be called through delegatecall\");\n        require(_getImplementation() == __self, \"Function must be called through active proxy\");\n        _;\n    }\n\n    /**\n     * @dev Check that the execution is not being performed through a delegate call. This allows a function to be\n     * callable on the implementing contract but not through proxies.\n     */\n    modifier notDelegated() {\n        require(address(this) == __self, \"UUPSUpgradeable: must not be called through delegatecall\");\n        _;\n    }\n\n    /**\n     * @dev Implementation of the ERC1822 {proxiableUUID} function. This returns the storage slot used by the\n     * implementation. It is used to validate the implementation's compatibility when performing an upgrade.\n     *\n     * IMPORTANT: A proxy pointing at a proxiable contract should not be considered proxiable itself, because this risks\n     * bricking a proxy that upgrades to it, by delegating to itself until out of gas. Thus it is critical that this\n     * function revert if invoked through a proxy. This is guaranteed by the `notDelegated` modifier.\n     */\n    function proxiableUUID() external view virtual override notDelegated returns (bytes32) {\n        return _IMPLEMENTATION_SLOT;\n    }\n\n    /**\n     * @dev Upgrade the implementation of the proxy to `newImplementation`.\n     *\n     * Calls {_authorizeUpgrade}.\n     *\n     * Emits an {Upgraded} event.\n     *\n     * @custom:oz-upgrades-unsafe-allow-reachable delegatecall\n     */\n    function upgradeTo(address newImplementation) public virtual onlyProxy {\n        _authorizeUpgrade(newImplementation);\n        _upgradeToAndCallUUPS(newImplementation, new bytes(0), false);\n    }\n\n    /**\n     * @dev Upgrade the implementation of the proxy to `newImplementation`, and subsequently execute the function call\n     * encoded in `data`.\n     *\n     * Calls {_authorizeUpgrade}.\n     *\n     * Emits an {Upgraded} event.\n     *\n     * @custom:oz-upgrades-unsafe-allow-reachable delegatecall\n     */\n    function upgradeToAndCall(address newImplementation, bytes memory data) public payable virtual onlyProxy {\n        _authorizeUpgrade(newImplementation);\n        _upgradeToAndCallUUPS(newImplementation, data, true);\n    }\n\n    /**\n     * @dev Function that should revert when `msg.sender` is not authorized to upgrade the contract. Called by\n     * {upgradeTo} and {upgradeToAndCall}.\n     *\n     * Normally, this function will use an xref:access.adoc[access control] modifier such as {Ownable-onlyOwner}.\n     *\n     * ```solidity\n     * function _authorizeUpgrade(address) internal override onlyOwner {}\n     * ```\n     */\n    function _authorizeUpgrade(address newImplementation) internal virtual;\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/utils/Address.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.0) (utils/Address.sol)\n\npragma solidity ^0.8.1;\n\n/**\n * @dev Collection of functions related to the address type\n */\nlibrary Address {\n    /**\n     * @dev Returns true if `account` is a contract.\n     *\n     * [IMPORTANT]\n     * ====\n     * It is unsafe to assume that an address for which this function returns\n     * false is an externally-owned account (EOA) and not a contract.\n     *\n     * Among others, `isContract` will return false for the following\n     * types of addresses:\n     *\n     *  - an externally-owned account\n     *  - a contract in construction\n     *  - an address where a contract will be created\n     *  - an address where a contract lived, but was destroyed\n     *\n     * Furthermore, `isContract` will also return true if the target contract within\n     * the same transaction is already scheduled for destruction by `SELFDESTRUCT`,\n     * which only has an effect at the end of a transaction.\n     * ====\n     *\n     * [IMPORTANT]\n     * ====\n     * You shouldn't rely on `isContract` to protect against flash loan attacks!\n     *\n     * Preventing calls from contracts is highly discouraged. It breaks composability, breaks support for smart wallets\n     * like Gnosis Safe, and does not provide security since it can be circumvented by calling from a contract\n     * constructor.\n     * ====\n     */\n    function isContract(address account) internal view returns (bool) {\n        // This method relies on extcodesize/address.code.length, which returns 0\n        // for contracts in construction, since the code is only stored at the end\n        // of the constructor execution.\n\n        return account.code.length > 0;\n    }\n\n    /**\n     * @dev Replacement for Solidity's `transfer`: sends `amount` wei to\n     * `recipient`, forwarding all available gas and reverting on errors.\n     *\n     * https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost\n     * of certain opcodes, possibly making contracts go over the 2300 gas limit\n     * imposed by `transfer`, making them unable to receive funds via\n     * `transfer`. {sendValue} removes this limitation.\n     *\n     * https://consensys.net/diligence/blog/2019/09/stop-using-soliditys-transfer-now/[Learn more].\n     *\n     * IMPORTANT: because control is transferred to `recipient`, care must be\n     * taken to not create reentrancy vulnerabilities. Consider using\n     * {ReentrancyGuard} or the\n     * https://solidity.readthedocs.io/en/v0.8.0/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].\n     */\n    function sendValue(address payable recipient, uint256 amount) internal {\n        require(address(this).balance >= amount, \"Address: insufficient balance\");\n\n        (bool success, ) = recipient.call{value: amount}(\"\");\n        require(success, \"Address: unable to send value, recipient may have reverted\");\n    }\n\n    /**\n     * @dev Performs a Solidity function call using a low level `call`. A\n     * plain `call` is an unsafe replacement for a function call: use this\n     * function instead.\n     *\n     * If `target` reverts with a revert reason, it is bubbled up by this\n     * function (like regular Solidity function calls).\n     *\n     * Returns the raw returned data. To convert to the expected return value,\n     * use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].\n     *\n     * Requirements:\n     *\n     * - `target` must be a contract.\n     * - calling `target` with `data` must not revert.\n     *\n     * _Available since v3.1._\n     */\n    function functionCall(address target, bytes memory data) internal returns (bytes memory) {\n        return functionCallWithValue(target, data, 0, \"Address: low-level call failed\");\n    }\n\n    /**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`], but with\n     * `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */\n    function functionCall(\n        address target,\n        bytes memory data,\n        string memory errorMessage\n    ) internal returns (bytes memory) {\n        return functionCallWithValue(target, data, 0, errorMessage);\n    }\n\n    /**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but also transferring `value` wei to `target`.\n     *\n     * Requirements:\n     *\n     * - the calling contract must have an ETH balance of at least `value`.\n     * - the called Solidity function must be `payable`.\n     *\n     * _Available since v3.1._\n     */\n    function functionCallWithValue(address target, bytes memory data, uint256 value) internal returns (bytes memory) {\n        return functionCallWithValue(target, data, value, \"Address: low-level call with value failed\");\n    }\n\n    /**\n     * @dev Same as {xref-Address-functionCallWithValue-address-bytes-uint256-}[`functionCallWithValue`], but\n     * with `errorMessage` as a fallback revert reason when `target` reverts.\n     *\n     * _Available since v3.1._\n     */\n    function functionCallWithValue(\n        address target,\n        bytes memory data,\n        uint256 value,\n        string memory errorMessage\n    ) internal returns (bytes memory) {\n        require(address(this).balance >= value, \"Address: insufficient balance for call\");\n        (bool success, bytes memory returndata) = target.call{value: value}(data);\n        return verifyCallResultFromTarget(target, success, returndata, errorMessage);\n    }\n\n    /**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */\n    function functionStaticCall(address target, bytes memory data) internal view returns (bytes memory) {\n        return functionStaticCall(target, data, \"Address: low-level static call failed\");\n    }\n\n    /**\n     * @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a static call.\n     *\n     * _Available since v3.3._\n     */\n    function functionStaticCall(\n        address target,\n        bytes memory data,\n        string memory errorMessage\n    ) internal view returns (bytes memory) {\n        (bool success, bytes memory returndata) = target.staticcall(data);\n        return verifyCallResultFromTarget(target, success, returndata, errorMessage);\n    }\n\n    /**\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */\n    function functionDelegateCall(address target, bytes memory data) internal returns (bytes memory) {\n        return functionDelegateCall(target, data, \"Address: low-level delegate call failed\");\n    }\n\n    /**\n     * @dev Same as {xref-Address-functionCall-address-bytes-string-}[`functionCall`],\n     * but performing a delegate call.\n     *\n     * _Available since v3.4._\n     */\n    function functionDelegateCall(\n        address target,\n        bytes memory data,\n        string memory errorMessage\n    ) internal returns (bytes memory) {\n        (bool success, bytes memory returndata) = target.delegatecall(data);\n        return verifyCallResultFromTarget(target, success, returndata, errorMessage);\n    }\n\n    /**\n     * @dev Tool to verify that a low level call to smart-contract was successful, and revert (either by bubbling\n     * the revert reason or using the provided one) in case of unsuccessful call or if target was not a contract.\n     *\n     * _Available since v4.8._\n     */\n    function verifyCallResultFromTarget(\n        address target,\n        bool success,\n        bytes memory returndata,\n        string memory errorMessage\n    ) internal view returns (bytes memory) {\n        if (success) {\n            if (returndata.length == 0) {\n                // only check isContract if the call was successful and the return data is empty\n                // otherwise we already know that it was a contract\n                require(isContract(target), \"Address: call to non-contract\");\n            }\n            return returndata;\n        } else {\n            _revert(returndata, errorMessage);\n        }\n    }\n\n    /**\n     * @dev Tool to verify that a low level call was successful, and revert if it wasn't, either by bubbling the\n     * revert reason or using the provided one.\n     *\n     * _Available since v4.3._\n     */\n    function verifyCallResult(\n        bool success,\n        bytes memory returndata,\n        string memory errorMessage\n    ) internal pure returns (bytes memory) {\n        if (success) {\n            return returndata;\n        } else {\n            _revert(returndata, errorMessage);\n        }\n    }\n\n    function _revert(bytes memory returndata, string memory errorMessage) private pure {\n        // Look for revert reason and bubble it up if present\n        if (returndata.length > 0) {\n            // The easiest way to bubble the revert reason is using memory via assembly\n            /// @solidity memory-safe-assembly\n            assembly {\n                let returndata_size := mload(returndata)\n                revert(add(32, returndata), returndata_size)\n            }\n        } else {\n            revert(errorMessage);\n        }\n    }\n}\n"
+  },
+  {
+   "file_path": "npm/@openzeppelin/contracts@4.9.6/utils/StorageSlot.sol",
+   "source_code": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v4.9.0) (utils/StorageSlot.sol)\n// This file was procedurally generated from scripts/generate/templates/StorageSlot.js.\n\npragma solidity ^0.8.0;\n\n/**\n * @dev Library for reading and writing primitive types to specific storage slots.\n *\n * Storage slots are often used to avoid storage conflict when dealing with upgradeable contracts.\n * This library helps with reading and writing to such slots without the need for inline assembly.\n *\n * The functions in this library return Slot structs that contain a `value` member that can be used to read or write.\n *\n * Example usage to set ERC1967 implementation slot:\n * ```solidity\n * contract ERC1967 {\n *     bytes32 internal constant _IMPLEMENTATION_SLOT = 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;\n *\n *     function _getImplementation() internal view returns (address) {\n *         return StorageSlot.getAddressSlot(_IMPLEMENTATION_SLOT).value;\n *     }\n *\n *     function _setImplementation(address newImplementation) internal {\n *         require(Address.isContract(newImplementation), \"ERC1967: new implementation is not a contract\");\n *         StorageSlot.getAddressSlot(_IMPLEMENTATION_SLOT).value = newImplementation;\n *     }\n * }\n * ```\n *\n * _Available since v4.1 for `address`, `bool`, `bytes32`, `uint256`._\n * _Available since v4.9 for `string`, `bytes`._\n */\nlibrary StorageSlot {\n    struct AddressSlot {\n        address value;\n    }\n\n    struct BooleanSlot {\n        bool value;\n    }\n\n    struct Bytes32Slot {\n        bytes32 value;\n    }\n\n    struct Uint256Slot {\n        uint256 value;\n    }\n\n    struct StringSlot {\n        string value;\n    }\n\n    struct BytesSlot {\n        bytes value;\n    }\n\n    /**\n     * @dev Returns an `AddressSlot` with member `value` located at `slot`.\n     */\n    function getAddressSlot(bytes32 slot) internal pure returns (AddressSlot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := slot\n        }\n    }\n\n    /**\n     * @dev Returns an `BooleanSlot` with member `value` located at `slot`.\n     */\n    function getBooleanSlot(bytes32 slot) internal pure returns (BooleanSlot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := slot\n        }\n    }\n\n    /**\n     * @dev Returns an `Bytes32Slot` with member `value` located at `slot`.\n     */\n    function getBytes32Slot(bytes32 slot) internal pure returns (Bytes32Slot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := slot\n        }\n    }\n\n    /**\n     * @dev Returns an `Uint256Slot` with member `value` located at `slot`.\n     */\n    function getUint256Slot(bytes32 slot) internal pure returns (Uint256Slot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := slot\n        }\n    }\n\n    /**\n     * @dev Returns an `StringSlot` with member `value` located at `slot`.\n     */\n    function getStringSlot(bytes32 slot) internal pure returns (StringSlot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := slot\n        }\n    }\n\n    /**\n     * @dev Returns an `StringSlot` representation of the string storage pointer `store`.\n     */\n    function getStringSlot(string storage store) internal pure returns (StringSlot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := store.slot\n        }\n    }\n\n    /**\n     * @dev Returns an `BytesSlot` with member `value` located at `slot`.\n     */\n    function getBytesSlot(bytes32 slot) internal pure returns (BytesSlot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := slot\n        }\n    }\n\n    /**\n     * @dev Returns an `BytesSlot` representation of the bytes storage pointer `store`.\n     */\n    function getBytesSlot(bytes storage store) internal pure returns (BytesSlot storage r) {\n        /// @solidity memory-safe-assembly\n        assembly {\n            r.slot := store.slot\n        }\n    }\n}\n"
+  }
+ ],
+ "is_verified_via_sourcify": false,
+ "can_be_visualized_via_sol2uml": false,
+ "evm_version": "cancun",
+ "language": "solidity",
+ "is_verified_via_eth_bytecode_db": false,
+ "is_fully_verified": true,
+ "license_type": "none",
+ "is_blueprint": false,
+ "name": "UserRegistry",
+ "creation_bytecode": "0x60e06040523060a052348015610013575f5ffd5b50604051613ce2380380613ce28339810160408190526100329161012b565b6001600160a01b03808316608052811660c05261004d610054565b505061015c565b5f54610100900460ff16156100bf5760405162461bcd60e51b815260206004820152602760248201527f496e697469616c697a61626c653a20636f6e747261637420697320696e697469604482015266616c697a696e6760c81b606482015260840160405180910390fd5b5f5460ff9081161461010e575f805460ff191660ff9081179091556040519081527f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb38474024989060200160405180910390a15b565b80516001600160a01b0381168114610126575f5ffd5b919050565b5f5f6040838503121561013c575f5ffd5b61014583610110565b915061015360208401610110565b90509250929050565b60805160a05160c051613b406101a25f395f610d2401525f818161099f015281816109df01528181610b6201528181610ba20152610c3301525f610cdb0152613b405ff3fe608060405260043610610212575f3560e01c8063b5cb15f71161011e578063def4af63116100a8578063e79a198f1161006d578063e79a198f14610647578063ed59313a1461065b578063ee9907a41461067a578063f2fde38b146106ae578063f5ab196e146106cd575f5ffd5b8063def4af63146105b7578063df017838146105d6578063e2842d79146105f5578063e429cef114610609578063e5b1ef3114610628575f5ffd5b8063c6e064ad116100ee578063c6e064ad14610505578063c9edaba714610524578063cce2df0314610545578063d41ad21214610564578063d6ff752a14610583575f5ffd5b8063b5cb15f71461047c578063bae4bc8814610490578063c320c727146104af578063c3c5a547146104ce575f5ffd5b806352d1902d1161019f5780638304e41b1161016f5780638304e41b146103ec57806384c228dd146103ff5780638da5cb5b1461041e57806391584d491461044f5780639b33072d14610463575f5ffd5b806352d1902d1461035e578063572b6c05146103725780636450bbc0146103915780637898acef146103c0575f5ffd5b806334e80c34116101e557806334e80c34146102a45780633659cfe6146102d1578063476343ee146102f057806349b90557146103045780634f1ef2861461034b575f5ffd5b806307f4365614610216578063084381241461022c57806314c44e0914610262578063309d802e14610285575b5f5ffd5b348015610221575f5ffd5b5061022a6106f9565b005b348015610237575f5ffd5b5061024b610246366004612ef0565b610758565b604051610259929190612f37565b60405180910390f35b34801561026d575f5ffd5b50610277600a5481565b604051908152602001610259565b348015610290575f5ffd5b5061022a61029f366004612fa8565b6108cc565b3480156102af575f5ffd5b506102c36102be366004612ef0565b610938565b60405161025992919061308e565b3480156102dc575f5ffd5b5061022a6102eb366004612ef0565b610995565b3480156102fb575f5ffd5b5061022a610a72565b34801561030f575f5ffd5b5061033b61031e366004612ef0565b6001600160a01b03165f9081526007602052604090205460ff1690565b6040519015158152602001610259565b61022a6103593660046130ba565b610b58565b348015610369575f5ffd5b50610277610c27565b34801561037d575f5ffd5b5061033b61038c366004612ef0565b610cd8565b34801561039c575f5ffd5b506103b06103ab366004612ef0565b610d5e565b604051610259949392919061317b565b3480156103cb575f5ffd5b506103df6103da366004612ef0565b610f44565b60405161025991906131c6565b61022a6103fa3660046131d8565b610fed565b34801561040a575f5ffd5b5061022a6104193660046132ad565b611041565b348015610429575f5ffd5b506009546001600160a01b03165b6040516001600160a01b039091168152602001610259565b34801561045a575f5ffd5b506103df6111b5565b34801561046e575f5ffd5b50600b5461033b9060ff1681565b348015610487575f5ffd5b50600354610277565b34801561049b575f5ffd5b5061022a6104aa366004613377565b611241565b3480156104ba575f5ffd5b5061022a6104c93660046133f5565b61147d565b3480156104d9575f5ffd5b5061033b6104e8366004612ef0565b6001600160a01b03165f9081526001602052604090205460ff1690565b348015610510575f5ffd5b5061043761051f3660046133f5565b6114ed565b34801561052f575f5ffd5b5061053861154c565b604051610259919061340c565b348015610550575f5ffd5b5061022a61055f366004613457565b6115ac565b34801561056f575f5ffd5b5061022a61057e3660046134a6565b6117b8565b34801561058e575f5ffd5b5061043761059d3660046133f5565b5f908152600c60205260409020546001600160a01b031690565b3480156105c2575f5ffd5b506104376105d13660046134a6565b6118a9565b3480156105e1575f5ffd5b5061022a6105f03660046134e4565b6118e6565b348015610600575f5ffd5b50610538611a99565b348015610614575f5ffd5b5061022a610623366004612ef0565b611af7565b348015610633575f5ffd5b5061022a610642366004613590565b611c44565b348015610652575f5ffd5b5061022a611d4d565b348015610666575f5ffd5b5061022a6106753660046134a6565b612066565b348015610685575f5ffd5b50610699610694366004612ef0565b6120c5565b60405163ffffffff9091168152602001610259565b3480156106b9575f5ffd5b5061022a6106c8366004612ef0565b612129565b3480156106d8575f5ffd5b506106ec6106e73660046135b0565b6121d6565b604051610259919061361f565b6009546001600160a01b03163314610724576040516330cd747160e01b815260040160405180910390fd5b600b805460ff191690556040517f07d6cb35114bae5591784aaf82061e5dde9e170ccd4a0687d79f33e1ac2f97f8905f90a1565b6001600160a01b0381165f9081526001602052604090208054606091829160ff166107a65760405163bfc6c33760e01b81526001600160a01b03851660048201526024015b60405180910390fd5b80600301816004018180546107ba90613682565b80601f01602080910402602001604051908101604052809291908181526020018280546107e690613682565b80156108315780601f1061080857610100808354040283529160200191610831565b820191905f5260205f20905b81548152906001019060200180831161081457829003601f168201915b5050505050915080805461084490613682565b80601f016020809104026020016040519081016040528092919081815260200182805461087090613682565b80156108bb5780601f10610892576101008083540402835291602001916108bb565b820191905f5260205f20905b81548152906001019060200180831161089e57829003601f168201915b505050505090509250925050915091565b6009546001600160a01b031633146108f7576040516330cd747160e01b815260040160405180910390fd5b600b5460ff1661091a5760405163180c9a9d60e11b815260040160405180910390fd5b61092c8a8a8a8a8a8a8a8a8a8a61232c565b50505050505050505050565b6001600160a01b0381165f90815260016020526040812080546060919060ff166109805760405163bfc6c33760e01b81526001600160a01b038516600482015260240161079d565b80600101548160020180805461084490613682565b6001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001630036109dd5760405162461bcd60e51b815260040161079d906136ba565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316610a255f516020613ac45f395f51905f52546001600160a01b031690565b6001600160a01b031614610a4b5760405162461bcd60e51b815260040161079d90613706565b610a54816126b8565b604080515f80825260208201909252610a6f918391906126e3565b50565b6009546001600160a01b03163314610a9d576040516330cd747160e01b815260040160405180910390fd5b60095460405147915f916001600160a01b039091169083908381818185875af1925050503d805f8114610aeb576040519150601f19603f3d011682016040523d82523d5f602084013e610af0565b606091505b5050905080610b1257604051631d42c86760e21b815260040160405180910390fd5b6009546040518381526001600160a01b03909116907fc0819c13be868895eb93e40eaceb96de976442fa1d404e5c55f14bb65a8c489a9060200160405180910390a25050565b6001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000163003610ba05760405162461bcd60e51b815260040161079d906136ba565b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316610be85f516020613ac45f395f51905f52546001600160a01b031690565b6001600160a01b031614610c0e5760405162461bcd60e51b815260040161079d90613706565b610c17826126b8565b610c23828260016126e3565b5050565b5f306001600160a01b037f00000000000000000000000000000000000000000000000000000000000000001614610cc65760405162461bcd60e51b815260206004820152603860248201527f555550535570677261646561626c653a206d757374206e6f742062652063616c60448201527f6c6564207468726f7567682064656c656761746563616c6c0000000000000000606482015260840161079d565b505f516020613ac45f395f51905f5290565b5f7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b039081169083161480610d5857506001600160a01b03821615801590610d5857507f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316826001600160a01b0316145b92915050565b6001600160a01b0381165f908152600760205260408120805460018201805460609384938493919260ff9091169190600284019060038501908390610da290613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610dce90613682565b8015610e195780601f10610df057610100808354040283529160200191610e19565b820191905f5260205f20905b815481529060010190602001808311610dfc57829003601f168201915b50505050509250818054610e2c90613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610e5890613682565b8015610ea35780601f10610e7a57610100808354040283529160200191610ea3565b820191905f5260205f20905b815481529060010190602001808311610e8657829003601f168201915b50505050509150808054610eb690613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610ee290613682565b8015610f2d5780601f10610f0457610100808354040283529160200191610f2d565b820191905f5260205f20905b815481529060010190602001808311610f1057829003601f168201915b505050505090509450945094509450509193509193565b6001600160a01b0381165f908152600460205260409020805460609190610f6a90613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610f9690613682565b8015610fe15780601f10610fb857610100808354040283529160200191610fe1565b820191905f5260205f20905b815481529060010190602001808311610fc457829003601f168201915b50505050509050919050565b600a5434101561101d57600a5460405163a458261b60e01b8152600481019190915234602482015260440161079d565b61103661102861284d565b8a8a8a8a8a8a8a8a8a61232c565b505050505050505050565b5f61104a61284d565b6001600160a01b0381165f90815260076020526040902080549192509060ff166110925760405163810261c360e01b81526001600160a01b038316600482015260240161079d565b6006805461109f90613682565b1590506110bf5760405163805d087b60e01b815260040160405180910390fd5b6104a089146110e45760405163727f476960e11b8152600481018a905260240161079d565b61112888888080601f0160208091040260200160405190810160405280939291908181526020018383808284375f920191909152508a92508991508890508761289d565b60066111358a8c83613796565b5060018101611145888a83613796565b5060028101611155868883613796565b5060038101611165848683613796565b50816001600160a01b03167fd4fb5bcbda2a073cdee001a5b5703c58b3b818fcaf7eaa2a2f741869de90cbc68b8b6040516111a1929190613877565b60405180910390a250505050505050505050565b600680546111c290613682565b80601f01602080910402602001604051908101604052809291908181526020018280546111ee90613682565b80156112395780601f1061121057610100808354040283529160200191611239565b820191905f5260205f20905b81548152906001019060200180831161121c57829003601f168201915b505050505081565b5f61124a61284d565b6001600160a01b0381165f9081526007602052604090205490915060ff166112905760405163810261c360e01b81526001600160a01b038216600482015260240161079d565b6006805461129d90613682565b90505f036112c15760405160016225271f60e11b0319815260040160405180910390fd5b6001600160a01b0386165f9081526007602052604090208054610100900460ff1661130a5760405163cdfa80ad60e01b81526001600160a01b038816600482015260240161079d565b805460ff16156113375760405162223b1b60e11b81526001600160a01b038816600482015260240161079d565b80600101805461134690613682565b90505f036113725760405163e7f243b760e01b81526001600160a01b038816600482015260240161079d565b61140981600101805461138490613682565b80601f01602080910402602001604051908101604052809291908181526020018280546113b090613682565b80156113fb5780601f106113d2576101008083540402835291602001916113fb565b820191905f5260205f20905b8154815290600101906020018083116113de57829003601f168201915b50505050508787878761289d565b805460ff1916600117815560028101611423868883613796565b5060038101611433848683613796565b50816001600160a01b0316876001600160a01b03167f457cd2356b9d0ad84fa9d2b445de3a66899ba0dba5a6865cb6b435304acc2dcc60405160405180910390a350505050505050565b6009546001600160a01b031633146114a8576040516330cd747160e01b815260040160405180910390fd5b600a80549082905560408051828152602081018490527f50b218c5a101ad05d53ab0a964d01da639ee79525ae4b7802ed714249740a8d5910160405180910390a15050565b6003545f90821061151f576003546040516394666f0d60e01b815261079d918491600401918252602082015260400190565b600382815481106115325761153261388a565b5f918252602090912001546001600160a01b031692915050565b606060088054806020026020016040519081016040528092919081815260200182805480156115a257602002820191905f5260205f20905b81546001600160a01b03168152600190910190602001808311611584575b5050505050905090565b5f54610100900460ff16158080156115ca57505f54600160ff909116105b806115e35750303b1580156115e357505f5460ff166001145b6116465760405162461bcd60e51b815260206004820152602e60248201527f496e697469616c697a61626c653a20636f6e747261637420697320616c72656160448201526d191e481a5b9a5d1a585b1a5e995960921b606482015260840161079d565b5f805460ff191660011790558015611667575f805461ff0019166101001790555b821580159061167857506104a08314155b156116995760405163727f476960e11b81526004810184905260240161079d565b821580156116ae57506001600160a01b038216155b156116cc5760405163e7ff45a760e01b815260040160405180910390fd5b600980546001600160a01b0319163317905560066116eb848683613796565b50600b805460ff191660011790556001600160a01b0382161561176c576001600160a01b0382165f818152600760205260408120805461ffff19166101011790556008805460018101825591527ff3f7a9fe364faab93b216da50a3214154f22a0a2b415b23a84c8169e8b636ee30180546001600160a01b03191690911790555b80156117b2575f805461ff0019169055604051600181527f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498906020015b60405180910390a15b50505050565b5f6117c161284d565b6001600160a01b0381165f908152600760205260409020805491925090610100900460ff1661180e5760405163cdfa80ad60e01b81526001600160a01b038316600482015260240161079d565b805460ff161561183b5760405162223b1b60e11b81526001600160a01b038316600482015260240161079d565b6104a0831461186057604051632ee03d7b60e11b81526004810184905260240161079d565b6001810161186f848683613796565b506040516001600160a01b038316907f4b0660268fb67c3df073a8bfa6c6d4a87d22669c3b02a73f2c3ae827572fe570905f90a250505050565b5f60055f84846040516118bd92919061389e565b604080519182900390912082526020820192909252015f20546001600160a01b03169392505050565b6009546001600160a01b03163314611911576040516330cd747160e01b815260040160405180910390fd5b600b5460ff166119345760405163180c9a9d60e11b815260040160405180910390fd5b61197886868080601f0160208091040260200160405190810160405280939291908181526020018383808284375f920191909152508892508791508690508561289d565b6001600160a01b0387165f9081526007602052604090208054610100900460ff166119e857600880546001810182555f919091527ff3f7a9fe364faab93b216da50a3214154f22a0a2b415b23a84c8169e8b636ee30180546001600160a01b0319166001600160a01b038a161790555b805461ffff191661010117815560018101611a04878983613796565b5060028101611a14858783613796565b5060038101611a24838583613796565b5060405133906001600160a01b038a16907fcc87511c7fb15fb9ce79e288d00a0b658042c4adcc173e3851b02349b1f5658f905f90a360405133906001600160a01b038a16907f457cd2356b9d0ad84fa9d2b445de3a66899ba0dba5a6865cb6b435304acc2dcc905f90a35050505050505050565b606060038054806020026020016040519081016040528092919081815260200182805480156115a257602002820191905f5260205f209081546001600160a01b03168152600190910190602001808311611584575050505050905090565b5f611b0061284d565b6001600160a01b0381165f9081526007602052604090205490915060ff16611b465760405163810261c360e01b81526001600160a01b038216600482015260240161079d565b6001600160a01b038216611b6d5760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b0382165f9081526007602052604090208054610100900460ff1615611bb75760405163b6a9704f60e01b81526001600160a01b038416600482015260240161079d565b805461ff001916610100178155600880546001810182555f9182527ff3f7a9fe364faab93b216da50a3214154f22a0a2b415b23a84c8169e8b636ee30180546001600160a01b038087166001600160a01b031990921682179092556040519185169290917fcc87511c7fb15fb9ce79e288d00a0b658042c4adcc173e3851b02349b1f5658f9190a3505050565b6003545f818410611c555781611c57565b835b611c6190836138c1565b8311611c7657611c7183856138d4565b611c78565b815b9050835b81811015611d08575f60038281548110611c9857611c9861388a565b5f9182526020808320909101546001600160a01b039081168084526001808452604080862090910154808652600c90945290932054929350909116611cfe575f818152600c6020526040902080546001600160a01b0319166001600160a01b0384161790555b5050600101611c7c565b507f1189323131df25fe1e00c35985e1b353fc335129ec31bb91e05f0914efc1dbb2818510611d375781611d39565b845b6040805191825260208201849052016117a9565b5f611d5661284d565b6001600160a01b0381165f9081526001602052604090205490915060ff16611d9c5760405163bfc6c33760e01b81526001600160a01b038216600482015260240161079d565b6001600160a01b0381165f908152600260205260408120546003805463ffffffff9092169291611dce906001906138c1565b81548110611dde57611dde61388a565b5f91825260209091200154600380546001600160a01b039092169250829163ffffffff8516908110611e1257611e1261388a565b5f91825260208083209190910180546001600160a01b0319166001600160a01b039485161790559183168152600290915260409020805463ffffffff191663ffffffff84161790556003805480611e6b57611e6b6138e7565b5f828152602080822083015f1990810180546001600160a01b03191690559092019092556001600160a01b03858116808452600283526040808520805463ffffffff1916905560018085528186200154808652600c909452909320549192911603611eec575f818152600c6020526040902080546001600160a01b03191690555b6001600160a01b0384165f9081526001602081905260408220805460ff1916815590810182905590611f216002830182612e8b565b611f2e600383015f612e8b565b611f3b600483015f612e8b565b50506001600160a01b0384165f9081526004602052604081208054611f5f90613682565b80601f0160208091040260200160405190810160405280929190818152602001828054611f8b90613682565b8015611fd65780601f10611fad57610100808354040283529160200191611fd6565b820191905f5260205f20905b815481529060010190602001808311611fb957829003601f168201915b5050505050905080515f1461200c5780516020808301919091205f90815260059091526040902080546001600160a01b03191690555b6001600160a01b0385165f90815260046020526040812061202c91612e8b565b6040516001600160a01b038616907f69c4cef1aa574ae7852ac8b784ab60926951c604b70049150e4091759ea98076905f90a25050505050565b5f61206f61284d565b6001600160a01b0381165f9081526001602052604090205490915060ff166120b55760405163bfc6c33760e01b81526001600160a01b038216600482015260240161079d565b6120c0818484612915565b505050565b6001600160a01b0381165f9081526001602052604081205460ff166121085760405163bfc6c33760e01b81526001600160a01b038316600482015260240161079d565b506001600160a01b03165f9081526002602052604090205463ffffffff1690565b6009546001600160a01b03163314612154576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b03811661217b576040516349e27cff60e01b815260040160405180910390fd5b6009546040516001600160a01b038084169216907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0905f90a3600980546001600160a01b0319166001600160a01b0392909216919091179055565b6060816001600160401b038111156121f0576121f06130a6565b60405190808252806020026020018201604052801561222357816020015b606081526020019060019003908161220e5790505b5090505f5b828110156123255760045f8585848181106122455761224561388a565b905060200201602081019061225a9190612ef0565b6001600160a01b03166001600160a01b031681526020019081526020015f20805461228490613682565b80601f01602080910402602001604051908101604052809291908181526020018280546122b090613682565b80156122fb5780601f106122d2576101008083540402835291602001916122fb565b820191905f5260205f20905b8154815290600101906020018083116122de57829003601f168201915b50505050508282815181106123125761231261388a565b6020908102919091010152600101612228565b5092915050565b6006805461233990613682565b90505f0361235d5760405160016225271f60e11b0319815260040160405180910390fd5b6104a0871461238257604051631f07f68960e11b81526004810188905260240161079d565b61044085146123a7576040516326e40d1560e21b81526004810186905260240161079d565b605c83146123cb5760405163441148bb60e01b81526004810184905260240161079d565b6001600160a01b038a165f9081526001602052604090205460ff161561240f576040516345ed80e960e01b81526001600160a01b038b16600482015260240161079d565b5f898152600c60205260409020546001600160a01b0316801561245757604051639bb1889360e01b8152600481018b90526001600160a01b038216602482015260440161079d565b8a600c5f8c81526020019081526020015f205f6101000a8154816001600160a01b0302191690836001600160a01b0316021790555060038054905060025f8d6001600160a01b03166001600160a01b031681526020019081526020015f205f6101000a81548163ffffffff021916908363ffffffff16021790555060038b908060018154018082558091505060019003905f5260205f20015f9091909190916101000a8154816001600160a01b0302191690836001600160a01b031602179055506040518060a001604052806001151581526020018b81526020018a8a8080601f0160208091040260200160405190810160405280939291908181526020018383808284375f92019190915250505090825250604080516020601f8b0181900481028201810190925289815291810191908a908a90819084018382808284375f92019190915250505090825250604080516020601f8901819004810282018101909252878152918101919088908890819084018382808284375f9201829052509390945250506001600160a01b038e168152600160208181526040928390208551815460ff1916901515178155908501519181019190915590830151909150600282019061262590826138fb565b506060820151600382019061263a90826138fb565b506080820151600482019061264f90826138fb565b509050508a6001600160a01b03167f1a474a7a358619487a8219a6591e6747ed1ea6861a357f234398140f80e7c3fb8b8b8b8b8b8b8b60405161269897969594939291906139b5565b60405180910390a26126ab8b8484612915565b5050505050505050505050565b6009546001600160a01b03163314610a6f576040516330cd747160e01b815260040160405180910390fd5b7f4910fdfa16fed3260ed0e7147f7cc6da11a60208b5b9406d12a635614ffd91435460ff1615612716576120c083612b3f565b826001600160a01b03166352d1902d6040518163ffffffff1660e01b8152600401602060405180830381865afa925050508015612770575060408051601f3d908101601f1916820190925261276d91810190613a04565b60015b6127d35760405162461bcd60e51b815260206004820152602e60248201527f45524331393637557067726164653a206e657720696d706c656d656e7461746960448201526d6f6e206973206e6f74205555505360901b606482015260840161079d565b5f516020613ac45f395f51905f5281146128415760405162461bcd60e51b815260206004820152602960248201527f45524331393637557067726164653a20756e737570706f727465642070726f786044820152681a58589b195555525160ba1b606482015260840161079d565b506120c0838383612bda565b5f36601461285a33610cd8565b80156128665750808210155b15612895575f3661287783856138c1565b612882928290613a1b565b61288b91613a42565b60601c9250505090565b339250505090565b84516104a0146128c5578451604051632ee03d7b60e11b815260040161079d91815260200190565b61044083146128ea576040516326e40d1560e21b81526004810184905260240161079d565b605c811461290e5760405163441148bb60e01b81526004810182905260240161079d565b5050505050565b5f82828080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525092935061295a9250839150612bfe9050565b61297b578282604051639cd8974760e01b815260040161079d929190613877565b80516020808301919091205f81815260059092526040909120546001600160a01b031680158015906129bf5750856001600160a01b0316816001600160a01b031614155b156129e35784848260405163aa89fb7960e01b815260040161079d93929190613a82565b6001600160a01b0386165f9081526004602052604081208054612a0590613682565b80601f0160208091040260200160405190810160405280929190818152602001828054612a3190613682565b8015612a7c5780601f10612a5357610100808354040283529160200191612a7c565b820191905f5260205f20905b815481529060010190602001808311612a5f57829003601f168201915b5050505050905080515f14612ab25780516020808301919091205f90815260059091526040902080546001600160a01b03191690555b5f83815260056020908152604080832080546001600160a01b0319166001600160a01b038c16908117909155835260049091529020612af2868883613796565b50866001600160a01b03167f74d8e560d2e870c35b35dc882df2a5c96e2bf1cdb5ef6dd2f9cb433c8d0488538787604051612b2e929190613877565b60405180910390a250505050505050565b6001600160a01b0381163b612bac5760405162461bcd60e51b815260206004820152602d60248201527f455243313936373a206e657720696d706c656d656e746174696f6e206973206e60448201526c1bdd08184818dbdb9d1c9858dd609a1b606482015260840161079d565b5f516020613ac45f395f51905f5280546001600160a01b0319166001600160a01b0392909216919091179055565b612be383612d02565b5f82511180612bef5750805b156120c0576117b28383612d41565b5f81515f1480612c0f575060148251115b15612c1b57505f919050565b5f5b8251811015612cf9575f838281518110612c3957612c3961388a565b01602001516001600160f81b03191690505f606160f81b8210801590612c6d5750603d60f91b6001600160f81b0319831611155b90505f600360fc1b6001600160f81b0319841610801590612c9c5750603960f81b6001600160f81b0319841611155b905081158015612caa575080155b8015612cc45750605f60f81b6001600160f81b0319841614155b8015612cde5750602d60f81b6001600160f81b0319841614155b15612cee57505f95945050505050565b505050600101612c1d565b50600192915050565b612d0b81612b3f565b6040516001600160a01b038216907fbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b905f90a250565b6060612d668383604051806060016040528060278152602001613ae460279139612d6d565b9392505050565b60605f5f856001600160a01b031685604051612d899190613aad565b5f60405180830381855af49150503d805f8114612dc1576040519150601f19603f3d011682016040523d82523d5f602084013e612dc6565b606091505b5091509150612dd786838387612de1565b9695505050505050565b60608315612e4f5782515f03612e48576001600160a01b0385163b612e485760405162461bcd60e51b815260206004820152601d60248201527f416464726573733a2063616c6c20746f206e6f6e2d636f6e7472616374000000604482015260640161079d565b5081612e59565b612e598383612e61565b949350505050565b815115612e715781518083602001fd5b8060405162461bcd60e51b815260040161079d91906131c6565b508054612e9790613682565b5f825580601f10612ea6575050565b601f0160209004905f5260205f2090810190610a6f91905b80821115612ed1575f8155600101612ebe565b5090565b80356001600160a01b0381168114612eeb575f5ffd5b919050565b5f60208284031215612f00575f5ffd5b612d6682612ed5565b5f81518084528060208401602086015e5f602082860101526020601f19601f83011685010191505092915050565b604081525f612f496040830185612f09565b8281036020840152612f5b8185612f09565b95945050505050565b5f5f83601f840112612f74575f5ffd5b5081356001600160401b03811115612f8a575f5ffd5b602083019150836020828501011115612fa1575f5ffd5b9250929050565b5f5f5f5f5f5f5f5f5f5f60c08b8d031215612fc1575f5ffd5b612fca8b612ed5565b995060208b0135985060408b01356001600160401b03811115612feb575f5ffd5b612ff78d828e01612f64565b90995097505060608b01356001600160401b03811115613015575f5ffd5b6130218d828e01612f64565b90975095505060808b01356001600160401b0381111561303f575f5ffd5b61304b8d828e01612f64565b90955093505060a08b01356001600160401b03811115613069575f5ffd5b6130758d828e01612f64565b915080935050809150509295989b9194979a5092959850565b828152604060208201525f612e596040830184612f09565b634e487b7160e01b5f52604160045260245ffd5b5f5f604083850312156130cb575f5ffd5b6130d483612ed5565b915060208301356001600160401b038111156130ee575f5ffd5b8301601f810185136130fe575f5ffd5b80356001600160401b03811115613117576131176130a6565b604051601f8201601f19908116603f011681016001600160401b0381118282101715613145576131456130a6565b60405281815282820160200187101561315c575f5ffd5b816020840160208301375f602083830101528093505050509250929050565b8415158152608060208201525f6131956080830186612f09565b82810360408401526131a78186612f09565b905082810360608401526131bb8185612f09565b979650505050505050565b602081525f612d666020830184612f09565b5f5f5f5f5f5f5f5f5f60a08a8c0312156131f0575f5ffd5b8935985060208a01356001600160401b0381111561320c575f5ffd5b6132188c828d01612f64565b90995097505060408a01356001600160401b03811115613236575f5ffd5b6132428c828d01612f64565b90975095505060608a01356001600160401b03811115613260575f5ffd5b61326c8c828d01612f64565b90955093505060808a01356001600160401b0381111561328a575f5ffd5b6132968c828d01612f64565b915080935050809150509295985092959850929598565b5f5f5f5f5f5f5f5f6080898b0312156132c4575f5ffd5b88356001600160401b038111156132d9575f5ffd5b6132e58b828c01612f64565b90995097505060208901356001600160401b03811115613303575f5ffd5b61330f8b828c01612f64565b90975095505060408901356001600160401b0381111561332d575f5ffd5b6133398b828c01612f64565b90955093505060608901356001600160401b03811115613357575f5ffd5b6133638b828c01612f64565b999c989b5096995094979396929594505050565b5f5f5f5f5f6060868803121561338b575f5ffd5b61339486612ed5565b945060208601356001600160401b038111156133ae575f5ffd5b6133ba88828901612f64565b90955093505060408601356001600160401b038111156133d8575f5ffd5b6133e488828901612f64565b969995985093965092949392505050565b5f60208284031215613405575f5ffd5b5035919050565b602080825282518282018190525f918401906040840190835b8181101561344c5783516001600160a01b0316835260209384019390920191600101613425565b509095945050505050565b5f5f5f60408486031215613469575f5ffd5b83356001600160401b0381111561347e575f5ffd5b61348a86828701612f64565b909450925061349d905060208501612ed5565b90509250925092565b5f5f602083850312156134b7575f5ffd5b82356001600160401b038111156134cc575f5ffd5b6134d885828601612f64565b90969095509350505050565b5f5f5f5f5f5f5f6080888a0312156134fa575f5ffd5b61350388612ed5565b965060208801356001600160401b0381111561351d575f5ffd5b6135298a828b01612f64565b90975095505060408801356001600160401b03811115613547575f5ffd5b6135538a828b01612f64565b90955093505060608801356001600160401b03811115613571575f5ffd5b61357d8a828b01612f64565b989b979a50959850939692959293505050565b5f5f604083850312156135a1575f5ffd5b50508035926020909101359150565b5f5f602083850312156135c1575f5ffd5b82356001600160401b038111156135d6575f5ffd5b8301601f810185136135e6575f5ffd5b80356001600160401b038111156135fb575f5ffd5b8560208260051b840101111561360f575f5ffd5b6020919091019590945092505050565b5f602082016020835280845180835260408501915060408160051b8601019250602086015f5b8281101561367657603f19878603018452613661858351612f09565b94506020938401939190910190600101613645565b50929695505050505050565b600181811c9082168061369657607f821691505b6020821081036136b457634e487b7160e01b5f52602260045260245ffd5b50919050565b6020808252602c908201527f46756e6374696f6e206d7573742062652063616c6c6564207468726f7567682060408201526b19195b1959d85d1958d85b1b60a21b606082015260800190565b6020808252602c908201527f46756e6374696f6e206d7573742062652063616c6c6564207468726f7567682060408201526b6163746976652070726f787960a01b606082015260800190565b601f8211156120c057805f5260205f20601f840160051c810160208510156137775750805b601f840160051c820191505b8181101561290e575f8155600101613783565b6001600160401b038311156137ad576137ad6130a6565b6137c1836137bb8354613682565b83613752565b5f601f8411600181146137f2575f85156137db5750838201355b5f19600387901b1c1916600186901b17835561290e565b5f83815260208120601f198716915b828110156138215786850135825560209485019460019092019101613801565b508682101561383d575f1960f88860031b161c19848701351681555b505060018560011b0183555050505050565b81835281816020850137505f828201602090810191909152601f909101601f19169091010190565b602081525f612e5960208301848661384f565b634e487b7160e01b5f52603260045260245ffd5b818382375f9101908152919050565b634e487b7160e01b5f52601160045260245ffd5b81810381811115610d5857610d586138ad565b80820180821115610d5857610d586138ad565b634e487b7160e01b5f52603160045260245ffd5b81516001600160401b03811115613914576139146130a6565b613928816139228454613682565b84613752565b6020601f82116001811461395a575f83156139435750848201515b5f19600385901b1c1916600184901b17845561290e565b5f84815260208120601f198516915b828110156139895787850151825560209485019460019092019101613969565b50848210156139a657868401515f19600387901b60f8161c191681555b50505050600190811b01905550565b878152608060208201525f6139ce60808301888a61384f565b82810360408401526139e181878961384f565b905082810360608401526139f681858761384f565b9a9950505050505050505050565b5f60208284031215613a14575f5ffd5b5051919050565b5f5f85851115613a29575f5ffd5b83861115613a35575f5ffd5b5050820193919092039150565b80356bffffffffffffffffffffffff198116906014841015612325576bffffffffffffffffffffffff1960149490940360031b84901b1690921692915050565b604081525f613a9560408301858761384f565b905060018060a01b0383166020830152949350505050565b5f82518060208501845e5f92019182525091905056fe360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc416464726573733a206c6f772d6c6576656c2064656c65676174652063616c6c206661696c6564a264697066735822122073071f05d75f947412b757040dce2a4f6af40f362cca6a4c9ec9344dd78018f964736f6c634300081c0033000000000000000000000000eb3aa5e1e20e29c73148909d8582a41a32d6804600000000000000000000000012b6640048deb2e8ffda4bc10bb2a640b70eca6d",
+ "external_libraries": [],
+ "proxy_type": null,
+ "implementations": [],
+ "verified_at": "2026-11-26T21:46:20.143218Z",
+ "is_verified_via_verifier_alliance": false,
+ "compiler_version": "v0.8.28+commit.7893614a",
+ "decoded_constructor_args": [
+  [
+   "0xEb3AA5e1E20E29c73148909D8582A41A32D68046",
+   {
+    "internalType": "address",
+    "name": "trustedForwarder",
+    "type": "address"
+   }
+  ],
+  [
+   "0x12B6640048DEB2e8fFDa4Bc10Bb2a640B70eCA6d",
+   {
+    "internalType": "address",
+    "name": "previousForwarder",
+    "type": "address"
+   }
+  ]
+ ],
+ "sourcify_repo_url": null,
+ "optimization_runs": 200,
+ "compiler_settings": {
+  "evmVersion": "cancun",
+  "libraries": {},
+  "optimizer": {
+   "enabled": true,
+   "runs": 200
+  },
+  "outputSelection": {
+   "*": {
+    "": [
+     "*"
+    ],
+    "*": [
+     "*"
+    ]
+   }
+  },
+  "remappings": [
+   "project/:@openzeppelin/contracts/=npm/@openzeppelin/contracts@4.9.6/"
+  ]
+ },
+ "is_verified": true,
+ "verified_twin_address_hash": null,
+ "optimization_enabled": true,
+ "deployed_bytecode": "0x608060405260043610610212575f3560e01c8063b5cb15f71161011e578063def4af63116100a8578063e79a198f1161006d578063e79a198f14610647578063ed59313a1461065b578063ee9907a41461067a578063f2fde38b146106ae578063f5ab196e146106cd575f5ffd5b8063def4af63146105b7578063df017838146105d6578063e2842d79146105f5578063e429cef114610609578063e5b1ef3114610628575f5ffd5b8063c6e064ad116100ee578063c6e064ad14610505578063c9edaba714610524578063cce2df0314610545578063d41ad21214610564578063d6ff752a14610583575f5ffd5b8063b5cb15f71461047c578063bae4bc8814610490578063c320c727146104af578063c3c5a547146104ce575f5ffd5b806352d1902d1161019f5780638304e41b1161016f5780638304e41b146103ec57806384c228dd146103ff5780638da5cb5b1461041e57806391584d491461044f5780639b33072d14610463575f5ffd5b806352d1902d1461035e578063572b6c05146103725780636450bbc0146103915780637898acef146103c0575f5ffd5b806334e80c34116101e557806334e80c34146102a45780633659cfe6146102d1578063476343ee146102f057806349b90557146103045780634f1ef2861461034b575f5ffd5b806307f4365614610216578063084381241461022c57806314c44e0914610262578063309d802e14610285575b5f5ffd5b348015610221575f5ffd5b5061022a6106f9565b005b348015610237575f5ffd5b5061024b610246366004612ef0565b610758565b604051610259929190612f37565b60405180910390f35b34801561026d575f5ffd5b50610277600a5481565b604051908152602001610259565b348015610290575f5ffd5b5061022a61029f366004612fa8565b6108cc565b3480156102af575f5ffd5b506102c36102be366004612ef0565b610938565b60405161025992919061308e565b3480156102dc575f5ffd5b5061022a6102eb366004612ef0565b610995565b3480156102fb575f5ffd5b5061022a610a72565b34801561030f575f5ffd5b5061033b61031e366004612ef0565b6001600160a01b03165f9081526007602052604090205460ff1690565b6040519015158152602001610259565b61022a6103593660046130ba565b610b58565b348015610369575f5ffd5b50610277610c27565b34801561037d575f5ffd5b5061033b61038c366004612ef0565b610cd8565b34801561039c575f5ffd5b506103b06103ab366004612ef0565b610d5e565b604051610259949392919061317b565b3480156103cb575f5ffd5b506103df6103da366004612ef0565b610f44565b60405161025991906131c6565b61022a6103fa3660046131d8565b610fed565b34801561040a575f5ffd5b5061022a6104193660046132ad565b611041565b348015610429575f5ffd5b506009546001600160a01b03165b6040516001600160a01b039091168152602001610259565b34801561045a575f5ffd5b506103df6111b5565b34801561046e575f5ffd5b50600b5461033b9060ff1681565b348015610487575f5ffd5b50600354610277565b34801561049b575f5ffd5b5061022a6104aa366004613377565b611241565b3480156104ba575f5ffd5b5061022a6104c93660046133f5565b61147d565b3480156104d9575f5ffd5b5061033b6104e8366004612ef0565b6001600160a01b03165f9081526001602052604090205460ff1690565b348015610510575f5ffd5b5061043761051f3660046133f5565b6114ed565b34801561052f575f5ffd5b5061053861154c565b604051610259919061340c565b348015610550575f5ffd5b5061022a61055f366004613457565b6115ac565b34801561056f575f5ffd5b5061022a61057e3660046134a6565b6117b8565b34801561058e575f5ffd5b5061043761059d3660046133f5565b5f908152600c60205260409020546001600160a01b031690565b3480156105c2575f5ffd5b506104376105d13660046134a6565b6118a9565b3480156105e1575f5ffd5b5061022a6105f03660046134e4565b6118e6565b348015610600575f5ffd5b50610538611a99565b348015610614575f5ffd5b5061022a610623366004612ef0565b611af7565b348015610633575f5ffd5b5061022a610642366004613590565b611c44565b348015610652575f5ffd5b5061022a611d4d565b348015610666575f5ffd5b5061022a6106753660046134a6565b612066565b348015610685575f5ffd5b50610699610694366004612ef0565b6120c5565b60405163ffffffff9091168152602001610259565b3480156106b9575f5ffd5b5061022a6106c8366004612ef0565b612129565b3480156106d8575f5ffd5b506106ec6106e73660046135b0565b6121d6565b604051610259919061361f565b6009546001600160a01b03163314610724576040516330cd747160e01b815260040160405180910390fd5b600b805460ff191690556040517f07d6cb35114bae5591784aaf82061e5dde9e170ccd4a0687d79f33e1ac2f97f8905f90a1565b6001600160a01b0381165f9081526001602052604090208054606091829160ff166107a65760405163bfc6c33760e01b81526001600160a01b03851660048201526024015b60405180910390fd5b80600301816004018180546107ba90613682565b80601f01602080910402602001604051908101604052809291908181526020018280546107e690613682565b80156108315780601f1061080857610100808354040283529160200191610831565b820191905f5260205f20905b81548152906001019060200180831161081457829003601f168201915b5050505050915080805461084490613682565b80601f016020809104026020016040519081016040528092919081815260200182805461087090613682565b80156108bb5780601f10610892576101008083540402835291602001916108bb565b820191905f5260205f20905b81548152906001019060200180831161089e57829003601f168201915b505050505090509250925050915091565b6009546001600160a01b031633146108f7576040516330cd747160e01b815260040160405180910390fd5b600b5460ff1661091a5760405163180c9a9d60e11b815260040160405180910390fd5b61092c8a8a8a8a8a8a8a8a8a8a61232c565b50505050505050505050565b6001600160a01b0381165f90815260016020526040812080546060919060ff166109805760405163bfc6c33760e01b81526001600160a01b038516600482015260240161079d565b80600101548160020180805461084490613682565b6001600160a01b037f0000000000000000000000002b42b07db605aea29ef2768d249ce8d17c4267f41630036109dd5760405162461bcd60e51b815260040161079d906136ba565b7f0000000000000000000000002b42b07db605aea29ef2768d249ce8d17c4267f46001600160a01b0316610a255f516020613ac45f395f51905f52546001600160a01b031690565b6001600160a01b031614610a4b5760405162461bcd60e51b815260040161079d90613706565b610a54816126b8565b604080515f80825260208201909252610a6f918391906126e3565b50565b6009546001600160a01b03163314610a9d576040516330cd747160e01b815260040160405180910390fd5b60095460405147915f916001600160a01b039091169083908381818185875af1925050503d805f8114610aeb576040519150601f19603f3d011682016040523d82523d5f602084013e610af0565b606091505b5050905080610b1257604051631d42c86760e21b815260040160405180910390fd5b6009546040518381526001600160a01b03909116907fc0819c13be868895eb93e40eaceb96de976442fa1d404e5c55f14bb65a8c489a9060200160405180910390a25050565b6001600160a01b037f0000000000000000000000002b42b07db605aea29ef2768d249ce8d17c4267f4163003610ba05760405162461bcd60e51b815260040161079d906136ba565b7f0000000000000000000000002b42b07db605aea29ef2768d249ce8d17c4267f46001600160a01b0316610be85f516020613ac45f395f51905f52546001600160a01b031690565b6001600160a01b031614610c0e5760405162461bcd60e51b815260040161079d90613706565b610c17826126b8565b610c23828260016126e3565b5050565b5f306001600160a01b037f0000000000000000000000002b42b07db605aea29ef2768d249ce8d17c4267f41614610cc65760405162461bcd60e51b815260206004820152603860248201527f555550535570677261646561626c653a206d757374206e6f742062652063616c60448201527f6c6564207468726f7567682064656c656761746563616c6c0000000000000000606482015260840161079d565b505f516020613ac45f395f51905f5290565b5f7f000000000000000000000000eb3aa5e1e20e29c73148909d8582a41a32d680466001600160a01b039081169083161480610d5857506001600160a01b03821615801590610d5857507f00000000000000000000000012b6640048deb2e8ffda4bc10bb2a640b70eca6d6001600160a01b0316826001600160a01b0316145b92915050565b6001600160a01b0381165f908152600760205260408120805460018201805460609384938493919260ff9091169190600284019060038501908390610da290613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610dce90613682565b8015610e195780601f10610df057610100808354040283529160200191610e19565b820191905f5260205f20905b815481529060010190602001808311610dfc57829003601f168201915b50505050509250818054610e2c90613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610e5890613682565b8015610ea35780601f10610e7a57610100808354040283529160200191610ea3565b820191905f5260205f20905b815481529060010190602001808311610e8657829003601f168201915b50505050509150808054610eb690613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610ee290613682565b8015610f2d5780601f10610f0457610100808354040283529160200191610f2d565b820191905f5260205f20905b815481529060010190602001808311610f1057829003601f168201915b505050505090509450945094509450509193509193565b6001600160a01b0381165f908152600460205260409020805460609190610f6a90613682565b80601f0160208091040260200160405190810160405280929190818152602001828054610f9690613682565b8015610fe15780601f10610fb857610100808354040283529160200191610fe1565b820191905f5260205f20905b815481529060010190602001808311610fc457829003601f168201915b50505050509050919050565b600a5434101561101d57600a5460405163a458261b60e01b8152600481019190915234602482015260440161079d565b61103661102861284d565b8a8a8a8a8a8a8a8a8a61232c565b505050505050505050565b5f61104a61284d565b6001600160a01b0381165f90815260076020526040902080549192509060ff166110925760405163810261c360e01b81526001600160a01b038316600482015260240161079d565b6006805461109f90613682565b1590506110bf5760405163805d087b60e01b815260040160405180910390fd5b6104a089146110e45760405163727f476960e11b8152600481018a905260240161079d565b61112888888080601f0160208091040260200160405190810160405280939291908181526020018383808284375f920191909152508a92508991508890508761289d565b60066111358a8c83613796565b5060018101611145888a83613796565b5060028101611155868883613796565b5060038101611165848683613796565b50816001600160a01b03167fd4fb5bcbda2a073cdee001a5b5703c58b3b818fcaf7eaa2a2f741869de90cbc68b8b6040516111a1929190613877565b60405180910390a250505050505050505050565b600680546111c290613682565b80601f01602080910402602001604051908101604052809291908181526020018280546111ee90613682565b80156112395780601f1061121057610100808354040283529160200191611239565b820191905f5260205f20905b81548152906001019060200180831161121c57829003601f168201915b505050505081565b5f61124a61284d565b6001600160a01b0381165f9081526007602052604090205490915060ff166112905760405163810261c360e01b81526001600160a01b038216600482015260240161079d565b6006805461129d90613682565b90505f036112c15760405160016225271f60e11b0319815260040160405180910390fd5b6001600160a01b0386165f9081526007602052604090208054610100900460ff1661130a5760405163cdfa80ad60e01b81526001600160a01b038816600482015260240161079d565b805460ff16156113375760405162223b1b60e11b81526001600160a01b038816600482015260240161079d565b80600101805461134690613682565b90505f036113725760405163e7f243b760e01b81526001600160a01b038816600482015260240161079d565b61140981600101805461138490613682565b80601f01602080910402602001604051908101604052809291908181526020018280546113b090613682565b80156113fb5780601f106113d2576101008083540402835291602001916113fb565b820191905f5260205f20905b8154815290600101906020018083116113de57829003601f168201915b50505050508787878761289d565b805460ff1916600117815560028101611423868883613796565b5060038101611433848683613796565b50816001600160a01b0316876001600160a01b03167f457cd2356b9d0ad84fa9d2b445de3a66899ba0dba5a6865cb6b435304acc2dcc60405160405180910390a350505050505050565b6009546001600160a01b031633146114a8576040516330cd747160e01b815260040160405180910390fd5b600a80549082905560408051828152602081018490527f50b218c5a101ad05d53ab0a964d01da639ee79525ae4b7802ed714249740a8d5910160405180910390a15050565b6003545f90821061151f576003546040516394666f0d60e01b815261079d918491600401918252602082015260400190565b600382815481106115325761153261388a565b5f918252602090912001546001600160a01b031692915050565b606060088054806020026020016040519081016040528092919081815260200182805480156115a257602002820191905f5260205f20905b81546001600160a01b03168152600190910190602001808311611584575b5050505050905090565b5f54610100900460ff16158080156115ca57505f54600160ff909116105b806115e35750303b1580156115e357505f5460ff166001145b6116465760405162461bcd60e51b815260206004820152602e60248201527f496e697469616c697a61626c653a20636f6e747261637420697320616c72656160448201526d191e481a5b9a5d1a585b1a5e995960921b606482015260840161079d565b5f805460ff191660011790558015611667575f805461ff0019166101001790555b821580159061167857506104a08314155b156116995760405163727f476960e11b81526004810184905260240161079d565b821580156116ae57506001600160a01b038216155b156116cc5760405163e7ff45a760e01b815260040160405180910390fd5b600980546001600160a01b0319163317905560066116eb848683613796565b50600b805460ff191660011790556001600160a01b0382161561176c576001600160a01b0382165f818152600760205260408120805461ffff19166101011790556008805460018101825591527ff3f7a9fe364faab93b216da50a3214154f22a0a2b415b23a84c8169e8b636ee30180546001600160a01b03191690911790555b80156117b2575f805461ff0019169055604051600181527f7f26b83ff96e1f2b6a682f133852f6798a09c465da95921460cefb3847402498906020015b60405180910390a15b50505050565b5f6117c161284d565b6001600160a01b0381165f908152600760205260409020805491925090610100900460ff1661180e5760405163cdfa80ad60e01b81526001600160a01b038316600482015260240161079d565b805460ff161561183b5760405162223b1b60e11b81526001600160a01b038316600482015260240161079d565b6104a0831461186057604051632ee03d7b60e11b81526004810184905260240161079d565b6001810161186f848683613796565b506040516001600160a01b038316907f4b0660268fb67c3df073a8bfa6c6d4a87d22669c3b02a73f2c3ae827572fe570905f90a250505050565b5f60055f84846040516118bd92919061389e565b604080519182900390912082526020820192909252015f20546001600160a01b03169392505050565b6009546001600160a01b03163314611911576040516330cd747160e01b815260040160405180910390fd5b600b5460ff166119345760405163180c9a9d60e11b815260040160405180910390fd5b61197886868080601f0160208091040260200160405190810160405280939291908181526020018383808284375f920191909152508892508791508690508561289d565b6001600160a01b0387165f9081526007602052604090208054610100900460ff166119e857600880546001810182555f919091527ff3f7a9fe364faab93b216da50a3214154f22a0a2b415b23a84c8169e8b636ee30180546001600160a01b0319166001600160a01b038a161790555b805461ffff191661010117815560018101611a04878983613796565b5060028101611a14858783613796565b5060038101611a24838583613796565b5060405133906001600160a01b038a16907fcc87511c7fb15fb9ce79e288d00a0b658042c4adcc173e3851b02349b1f5658f905f90a360405133906001600160a01b038a16907f457cd2356b9d0ad84fa9d2b445de3a66899ba0dba5a6865cb6b435304acc2dcc905f90a35050505050505050565b606060038054806020026020016040519081016040528092919081815260200182805480156115a257602002820191905f5260205f209081546001600160a01b03168152600190910190602001808311611584575050505050905090565b5f611b0061284d565b6001600160a01b0381165f9081526007602052604090205490915060ff16611b465760405163810261c360e01b81526001600160a01b038216600482015260240161079d565b6001600160a01b038216611b6d5760405163d92e233d60e01b815260040160405180910390fd5b6001600160a01b0382165f9081526007602052604090208054610100900460ff1615611bb75760405163b6a9704f60e01b81526001600160a01b038416600482015260240161079d565b805461ff001916610100178155600880546001810182555f9182527ff3f7a9fe364faab93b216da50a3214154f22a0a2b415b23a84c8169e8b636ee30180546001600160a01b038087166001600160a01b031990921682179092556040519185169290917fcc87511c7fb15fb9ce79e288d00a0b658042c4adcc173e3851b02349b1f5658f9190a3505050565b6003545f818410611c555781611c57565b835b611c6190836138c1565b8311611c7657611c7183856138d4565b611c78565b815b9050835b81811015611d08575f60038281548110611c9857611c9861388a565b5f9182526020808320909101546001600160a01b039081168084526001808452604080862090910154808652600c90945290932054929350909116611cfe575f818152600c6020526040902080546001600160a01b0319166001600160a01b0384161790555b5050600101611c7c565b507f1189323131df25fe1e00c35985e1b353fc335129ec31bb91e05f0914efc1dbb2818510611d375781611d39565b845b6040805191825260208201849052016117a9565b5f611d5661284d565b6001600160a01b0381165f9081526001602052604090205490915060ff16611d9c5760405163bfc6c33760e01b81526001600160a01b038216600482015260240161079d565b6001600160a01b0381165f908152600260205260408120546003805463ffffffff9092169291611dce906001906138c1565b81548110611dde57611dde61388a565b5f91825260209091200154600380546001600160a01b039092169250829163ffffffff8516908110611e1257611e1261388a565b5f91825260208083209190910180546001600160a01b0319166001600160a01b039485161790559183168152600290915260409020805463ffffffff191663ffffffff84161790556003805480611e6b57611e6b6138e7565b5f828152602080822083015f1990810180546001600160a01b03191690559092019092556001600160a01b03858116808452600283526040808520805463ffffffff1916905560018085528186200154808652600c909452909320549192911603611eec575f818152600c6020526040902080546001600160a01b03191690555b6001600160a01b0384165f9081526001602081905260408220805460ff1916815590810182905590611f216002830182612e8b565b611f2e600383015f612e8b565b611f3b600483015f612e8b565b50506001600160a01b0384165f9081526004602052604081208054611f5f90613682565b80601f0160208091040260200160405190810160405280929190818152602001828054611f8b90613682565b8015611fd65780601f10611fad57610100808354040283529160200191611fd6565b820191905f5260205f20905b815481529060010190602001808311611fb957829003601f168201915b5050505050905080515f1461200c5780516020808301919091205f90815260059091526040902080546001600160a01b03191690555b6001600160a01b0385165f90815260046020526040812061202c91612e8b565b6040516001600160a01b038616907f69c4cef1aa574ae7852ac8b784ab60926951c604b70049150e4091759ea98076905f90a25050505050565b5f61206f61284d565b6001600160a01b0381165f9081526001602052604090205490915060ff166120b55760405163bfc6c33760e01b81526001600160a01b038216600482015260240161079d565b6120c0818484612915565b505050565b6001600160a01b0381165f9081526001602052604081205460ff166121085760405163bfc6c33760e01b81526001600160a01b038316600482015260240161079d565b506001600160a01b03165f9081526002602052604090205463ffffffff1690565b6009546001600160a01b03163314612154576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b03811661217b576040516349e27cff60e01b815260040160405180910390fd5b6009546040516001600160a01b038084169216907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0905f90a3600980546001600160a01b0319166001600160a01b0392909216919091179055565b6060816001600160401b038111156121f0576121f06130a6565b60405190808252806020026020018201604052801561222357816020015b606081526020019060019003908161220e5790505b5090505f5b828110156123255760045f8585848181106122455761224561388a565b905060200201602081019061225a9190612ef0565b6001600160a01b03166001600160a01b031681526020019081526020015f20805461228490613682565b80601f01602080910402602001604051908101604052809291908181526020018280546122b090613682565b80156122fb5780601f106122d2576101008083540402835291602001916122fb565b820191905f5260205f20905b8154815290600101906020018083116122de57829003601f168201915b50505050508282815181106123125761231261388a565b6020908102919091010152600101612228565b5092915050565b6006805461233990613682565b90505f0361235d5760405160016225271f60e11b0319815260040160405180910390fd5b6104a0871461238257604051631f07f68960e11b81526004810188905260240161079d565b61044085146123a7576040516326e40d1560e21b81526004810186905260240161079d565b605c83146123cb5760405163441148bb60e01b81526004810184905260240161079d565b6001600160a01b038a165f9081526001602052604090205460ff161561240f576040516345ed80e960e01b81526001600160a01b038b16600482015260240161079d565b5f898152600c60205260409020546001600160a01b0316801561245757604051639bb1889360e01b8152600481018b90526001600160a01b038216602482015260440161079d565b8a600c5f8c81526020019081526020015f205f6101000a8154816001600160a01b0302191690836001600160a01b0316021790555060038054905060025f8d6001600160a01b03166001600160a01b031681526020019081526020015f205f6101000a81548163ffffffff021916908363ffffffff16021790555060038b908060018154018082558091505060019003905f5260205f20015f9091909190916101000a8154816001600160a01b0302191690836001600160a01b031602179055506040518060a001604052806001151581526020018b81526020018a8a8080601f0160208091040260200160405190810160405280939291908181526020018383808284375f92019190915250505090825250604080516020601f8b0181900481028201810190925289815291810191908a908a90819084018382808284375f92019190915250505090825250604080516020601f8901819004810282018101909252878152918101919088908890819084018382808284375f9201829052509390945250506001600160a01b038e168152600160208181526040928390208551815460ff1916901515178155908501519181019190915590830151909150600282019061262590826138fb565b506060820151600382019061263a90826138fb565b506080820151600482019061264f90826138fb565b509050508a6001600160a01b03167f1a474a7a358619487a8219a6591e6747ed1ea6861a357f234398140f80e7c3fb8b8b8b8b8b8b8b60405161269897969594939291906139b5565b60405180910390a26126ab8b8484612915565b5050505050505050505050565b6009546001600160a01b03163314610a6f576040516330cd747160e01b815260040160405180910390fd5b7f4910fdfa16fed3260ed0e7147f7cc6da11a60208b5b9406d12a635614ffd91435460ff1615612716576120c083612b3f565b826001600160a01b03166352d1902d6040518163ffffffff1660e01b8152600401602060405180830381865afa925050508015612770575060408051601f3d908101601f1916820190925261276d91810190613a04565b60015b6127d35760405162461bcd60e51b815260206004820152602e60248201527f45524331393637557067726164653a206e657720696d706c656d656e7461746960448201526d6f6e206973206e6f74205555505360901b606482015260840161079d565b5f516020613ac45f395f51905f5281146128415760405162461bcd60e51b815260206004820152602960248201527f45524331393637557067726164653a20756e737570706f727465642070726f786044820152681a58589b195555525160ba1b606482015260840161079d565b506120c0838383612bda565b5f36601461285a33610cd8565b80156128665750808210155b15612895575f3661287783856138c1565b612882928290613a1b565b61288b91613a42565b60601c9250505090565b339250505090565b84516104a0146128c5578451604051632ee03d7b60e11b815260040161079d91815260200190565b61044083146128ea576040516326e40d1560e21b81526004810184905260240161079d565b605c811461290e5760405163441148bb60e01b81526004810182905260240161079d565b5050505050565b5f82828080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201919091525092935061295a9250839150612bfe9050565b61297b578282604051639cd8974760e01b815260040161079d929190613877565b80516020808301919091205f81815260059092526040909120546001600160a01b031680158015906129bf5750856001600160a01b0316816001600160a01b031614155b156129e35784848260405163aa89fb7960e01b815260040161079d93929190613a82565b6001600160a01b0386165f9081526004602052604081208054612a0590613682565b80601f0160208091040260200160405190810160405280929190818152602001828054612a3190613682565b8015612a7c5780601f10612a5357610100808354040283529160200191612a7c565b820191905f5260205f20905b815481529060010190602001808311612a5f57829003601f168201915b5050505050905080515f14612ab25780516020808301919091205f90815260059091526040902080546001600160a01b03191690555b5f83815260056020908152604080832080546001600160a01b0319166001600160a01b038c16908117909155835260049091529020612af2868883613796565b50866001600160a01b03167f74d8e560d2e870c35b35dc882df2a5c96e2bf1cdb5ef6dd2f9cb433c8d0488538787604051612b2e929190613877565b60405180910390a250505050505050565b6001600160a01b0381163b612bac5760405162461bcd60e51b815260206004820152602d60248201527f455243313936373a206e657720696d706c656d656e746174696f6e206973206e60448201526c1bdd08184818dbdb9d1c9858dd609a1b606482015260840161079d565b5f516020613ac45f395f51905f5280546001600160a01b0319166001600160a01b0392909216919091179055565b612be383612d02565b5f82511180612bef5750805b156120c0576117b28383612d41565b5f81515f1480612c0f575060148251115b15612c1b57505f919050565b5f5b8251811015612cf9575f838281518110612c3957612c3961388a565b01602001516001600160f81b03191690505f606160f81b8210801590612c6d5750603d60f91b6001600160f81b0319831611155b90505f600360fc1b6001600160f81b0319841610801590612c9c5750603960f81b6001600160f81b0319841611155b905081158015612caa575080155b8015612cc45750605f60f81b6001600160f81b0319841614155b8015612cde5750602d60f81b6001600160f81b0319841614155b15612cee57505f95945050505050565b505050600101612c1d565b50600192915050565b612d0b81612b3f565b6040516001600160a01b038216907fbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b905f90a250565b6060612d668383604051806060016040528060278152602001613ae460279139612d6d565b9392505050565b60605f5f856001600160a01b031685604051612d899190613aad565b5f60405180830381855af49150503d805f8114612dc1576040519150601f19603f3d011682016040523d82523d5f602084013e612dc6565b606091505b5091509150612dd786838387612de1565b9695505050505050565b60608315612e4f5782515f03612e48576001600160a01b0385163b612e485760405162461bcd60e51b815260206004820152601d60248201527f416464726573733a2063616c6c20746f206e6f6e2d636f6e7472616374000000604482015260640161079d565b5081612e59565b612e598383612e61565b949350505050565b815115612e715781518083602001fd5b8060405162461bcd60e51b815260040161079d91906131c6565b508054612e9790613682565b5f825580601f10612ea6575050565b601f0160209004905f5260205f2090810190610a6f91905b80821115612ed1575f8155600101612ebe565b5090565b80356001600160a01b0381168114612eeb575f5ffd5b919050565b5f60208284031215612f00575f5ffd5b612d6682612ed5565b5f81518084528060208401602086015e5f602082860101526020601f19601f83011685010191505092915050565b604081525f612f496040830185612f09565b8281036020840152612f5b8185612f09565b95945050505050565b5f5f83601f840112612f74575f5ffd5b5081356001600160401b03811115612f8a575f5ffd5b602083019150836020828501011115612fa1575f5ffd5b9250929050565b5f5f5f5f5f5f5f5f5f5f60c08b8d031215612fc1575f5ffd5b612fca8b612ed5565b995060208b0135985060408b01356001600160401b03811115612feb575f5ffd5b612ff78d828e01612f64565b90995097505060608b01356001600160401b03811115613015575f5ffd5b6130218d828e01612f64565b90975095505060808b01356001600160401b0381111561303f575f5ffd5b61304b8d828e01612f64565b90955093505060a08b01356001600160401b03811115613069575f5ffd5b6130758d828e01612f64565b915080935050809150509295989b9194979a5092959850565b828152604060208201525f612e596040830184612f09565b634e487b7160e01b5f52604160045260245ffd5b5f5f604083850312156130cb575f5ffd5b6130d483612ed5565b915060208301356001600160401b038111156130ee575f5ffd5b8301601f810185136130fe575f5ffd5b80356001600160401b03811115613117576131176130a6565b604051601f8201601f19908116603f011681016001600160401b0381118282101715613145576131456130a6565b60405281815282820160200187101561315c575f5ffd5b816020840160208301375f602083830101528093505050509250929050565b8415158152608060208201525f6131956080830186612f09565b82810360408401526131a78186612f09565b905082810360608401526131bb8185612f09565b979650505050505050565b602081525f612d666020830184612f09565b5f5f5f5f5f5f5f5f5f60a08a8c0312156131f0575f5ffd5b8935985060208a01356001600160401b0381111561320c575f5ffd5b6132188c828d01612f64565b90995097505060408a01356001600160401b03811115613236575f5ffd5b6132428c828d01612f64565b90975095505060608a01356001600160401b03811115613260575f5ffd5b61326c8c828d01612f64565b90955093505060808a01356001600160401b0381111561328a575f5ffd5b6132968c828d01612f64565b915080935050809150509295985092959850929598565b5f5f5f5f5f5f5f5f6080898b0312156132c4575f5ffd5b88356001600160401b038111156132d9575f5ffd5b6132e58b828c01612f64565b90995097505060208901356001600160401b03811115613303575f5ffd5b61330f8b828c01612f64565b90975095505060408901356001600160401b0381111561332d575f5ffd5b6133398b828c01612f64565b90955093505060608901356001600160401b03811115613357575f5ffd5b6133638b828c01612f64565b999c989b5096995094979396929594505050565b5f5f5f5f5f6060868803121561338b575f5ffd5b61339486612ed5565b945060208601356001600160401b038111156133ae575f5ffd5b6133ba88828901612f64565b90955093505060408601356001600160401b038111156133d8575f5ffd5b6133e488828901612f64565b969995985093965092949392505050565b5f60208284031215613405575f5ffd5b5035919050565b602080825282518282018190525f918401906040840190835b8181101561344c5783516001600160a01b0316835260209384019390920191600101613425565b509095945050505050565b5f5f5f60408486031215613469575f5ffd5b83356001600160401b0381111561347e575f5ffd5b61348a86828701612f64565b909450925061349d905060208501612ed5565b90509250925092565b5f5f602083850312156134b7575f5ffd5b82356001600160401b038111156134cc575f5ffd5b6134d885828601612f64565b90969095509350505050565b5f5f5f5f5f5f5f6080888a0312156134fa575f5ffd5b61350388612ed5565b965060208801356001600160401b0381111561351d575f5ffd5b6135298a828b01612f64565b90975095505060408801356001600160401b03811115613547575f5ffd5b6135538a828b01612f64565b90955093505060608801356001600160401b03811115613571575f5ffd5b61357d8a828b01612f64565b989b979a50959850939692959293505050565b5f5f604083850312156135a1575f5ffd5b50508035926020909101359150565b5f5f602083850312156135c1575f5ffd5b82356001600160401b038111156135d6575f5ffd5b8301601f810185136135e6575f5ffd5b80356001600160401b038111156135fb575f5ffd5b8560208260051b840101111561360f575f5ffd5b6020919091019590945092505050565b5f602082016020835280845180835260408501915060408160051b8601019250602086015f5b8281101561367657603f19878603018452613661858351612f09565b94506020938401939190910190600101613645565b50929695505050505050565b600181811c9082168061369657607f821691505b6020821081036136b457634e487b7160e01b5f52602260045260245ffd5b50919050565b6020808252602c908201527f46756e6374696f6e206d7573742062652063616c6c6564207468726f7567682060408201526b19195b1959d85d1958d85b1b60a21b606082015260800190565b6020808252602c908201527f46756e6374696f6e206d7573742062652063616c6c6564207468726f7567682060408201526b6163746976652070726f787960a01b606082015260800190565b601f8211156120c057805f5260205f20601f840160051c810160208510156137775750805b601f840160051c820191505b8181101561290e575f8155600101613783565b6001600160401b038311156137ad576137ad6130a6565b6137c1836137bb8354613682565b83613752565b5f601f8411600181146137f2575f85156137db5750838201355b5f19600387901b1c1916600186901b17835561290e565b5f83815260208120601f198716915b828110156138215786850135825560209485019460019092019101613801565b508682101561383d575f1960f88860031b161c19848701351681555b505060018560011b0183555050505050565b81835281816020850137505f828201602090810191909152601f909101601f19169091010190565b602081525f612e5960208301848661384f565b634e487b7160e01b5f52603260045260245ffd5b818382375f9101908152919050565b634e487b7160e01b5f52601160045260245ffd5b81810381811115610d5857610d586138ad565b80820180821115610d5857610d586138ad565b634e487b7160e01b5f52603160045260245ffd5b81516001600160401b03811115613914576139146130a6565b613928816139228454613682565b84613752565b6020601f82116001811461395a575f83156139435750848201515b5f19600385901b1c1916600184901b17845561290e565b5f84815260208120601f198516915b828110156139895787850151825560209485019460019092019101613969565b50848210156139a657868401515f19600387901b60f8161c191681555b50505050600190811b01905550565b878152608060208201525f6139ce60808301888a61384f565b82810360408401526139e181878961384f565b905082810360608401526139f681858761384f565b9a9950505050505050505050565b5f60208284031215613a14575f5ffd5b5051919050565b5f5f85851115613a29575f5ffd5b83861115613a35575f5ffd5b5050820193919092039150565b80356bffffffffffffffffffffffff198116906014841015612325576bffffffffffffffffffffffff1960149490940360031b84901b1690921692915050565b604081525f613a9560408301858761384f565b905060018060a01b0383166020830152949350505050565b5f82518060208501845e5f92019182525091905056fe360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc416464726573733a206c6f772d6c6576656c2064656c65676174652063616c6c206661696c6564a264697066735822122073071f05d75f947412b757040dce2a4f6af40f362cca6a4c9ec9344dd78018f964736f6c634300081c0033",
+ "source_code": "// SPDX-License-Identifier: SSPL-1.0\npragma solidity 0.8.28;\n\nimport {ERC2771Context} from \"@openzeppelin/contracts/metatx/ERC2771Context.sol\";\nimport {Initializable} from \"@openzeppelin/contracts/proxy/utils/Initializable.sol\";\nimport {UUPSUpgradeable} from \"@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol\";\n\n// UserRegistry stores each user's spend public key and ML-KEM view public key\n// fully on-chain so any sender can retrieve them without scanning event logs.\n//\n// Sybil Attack Protection (paper \u00a76.2):\n// The owner sets registrationFee > 0 to require a stake per account.\n// This makes flooding the system economically costly \u2014 an attacker must pay\n// registrationFee per fake identity. The default is 0 (free registration).\n//\n// Auditor (key escrow):\n// The auditor's ML-KEM-768 public key is published in auditorPublicKey. Wallets\n// encrypt each user's sk_view to this key at registration (mlKemAuditCt, aesAuditCt).\n// It is given at deployment, or left empty for the first auditor account to publish\n// (setAuditorPublicKey); registration waits until then. It cannot change afterwards:\n// existing registrations stay encrypted to it, so a new auditor key means a new registry.\n//\n// Auditor accounts share that key. Each has a personal ML-KEM-768 key (the wallet\n// derives it from the account's signature) and holds the auditor key's secret\n// encrypted to it (keyCt, keyAesCt: the same envelope as the view key escrow). The\n// first is named at deployment and publishes the auditor key with its own copy.\n// Nobody can ask to be one: an auditor adds an address (addAuditor), that account\n// publishes its personal key (setPersonalKey), and any auditor then gives it a copy\n// encrypted to that key (giveAuditorKey), which makes it an auditor.\n//\n// Upgrades (UUPS, ERC-1967):\n// The registry lives behind UserRegistryProxy, whose address and storage stay when\n// the owner (the OwnerMultisig) points it at a new implementation (upgradeTo), so a\n// change to the rules doesn't make every account register again. A new implementation\n// keeps this contract's bases and every state variable below in place, adding new ones\n// after them. The proxy is\n// initialized with the auditor key and the first auditor; until the owner closes it\n// (closeImport), it may also import the accounts and auditors of an earlier registry,\n// whose entries are all public.\n//\n// Gas note: pkView is 1184 bytes (ML-KEM-768 encapsulation key).\n// Storing it on-chain costs ~900k gas on first write. This is intentional \u2014\n// registration is a one-time operation per user.\n//\n// Usernames (for internal testing; may go later):\n// Each account has a username, shown next to its address in the wallet: 1 to 20\n// lowercase letters, digits, '_' or '-', unique. It is given at registration and the\n// account may change it (setUsername), which frees the old one.\n//\n// Relayed registration (ERC-2771):\n// register() keys the entry by _msgSender(), so an account can register through\n// the trusted forwarder (RlsGasForwarder), which pays the gas and charges the\n// account in RLS. The forwarder sends no value, so relayed registration needs\n// registrationFee == 0. Owner functions take msg.sender only.\ncontract UserRegistry is ERC2771Context, Initializable, UUPSUpgradeable {\n    struct UserKeys {\n        bool registered; // VULN-8 fix: explicit flag instead of pkSpend != 0 sentinel\n        uint256 pkSpend; // Poseidon(sk_spend) \u2014 used to build output commitments\n        bytes pkView; // ML-KEM-768 encapsulation key (exactly 1184 bytes)\n        bytes mlKemAuditCt; // ML-KEM-768 capsule encrypting ss for the auditor (exactly 1088 bytes)\n        bytes aesAuditCt; // AES-256-GCM ciphertext of sk_view seed, keyed by HKDF(ss) (exactly 92 bytes)\n    }\n\n    mapping(address => UserKeys) private _keys;\n    mapping(address => uint32) private _userIndex; // 0-based index in _userList\n    address[] private _userList; // ordered by registration\n    mapping(address => string) private _usernames;\n    mapping(bytes32 => address) private _usernameOwner; // keccak256(username) \u2192 account\n\n    // \u2500\u2500 Auditor \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    // auditorPublicKey is the auditor's ML-KEM-768 encapsulation key (exactly 1184 bytes),\n    // empty until the auditor publishes it.\n    bytes public auditorPublicKey;\n    struct AuditorEntry {\n        bool active; // an auditor, holding a copy of the auditor key\n        bool added; // on the auditor list: added by an auditor, or named at deployment\n        bytes personalKey; // ML-KEM-768 encapsulation key the copy is encrypted to (1184 bytes)\n        bytes keyCt; // ML-KEM-768 capsule of the copy (1088 bytes)\n        bytes keyAesCt; // AES-256-GCM ciphertext of the auditor key's 64-byte secret (92 bytes)\n    }\n\n    mapping(address => AuditorEntry) private _auditors;\n    address[] private _auditorAccounts; // auditors and added accounts waiting for their copy, in order\n\n    // \u2500\u2500 Sybil protection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    address private _owner;\n\n    // registrationFee is the ETH amount required per registration.\n    // Default: 0 (free). Owner sets this to deter Sybil attacks.\n    uint256 public registrationFee;\n\n    // Whether the owner may still import an earlier registry's entries (importUser, importAuditor).\n    bool public importOpen;\n\n    // \u2500\u2500 One spend key per address \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    // The address each registered pkSpend belongs to. Added by an upgrade, after every earlier variable (append-only\n    // storage): entries registered before it are recorded by recordSpendKeys, which the owners' upgrade call runs\n    // (upgradeToAndCall). Without it, anyone could register a victim's pkSpend under their own view key: payments to\n    // that address would be spendable only by the key's owner, who can't find them, and findable only by the\n    // registrant, who can't spend them.\n    mapping(uint256 pkSpend => address user) private _spendKeyOwner;\n\n    // \u2500\u2500 Events \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    event UserRegistered(address indexed user, uint256 pkSpend, bytes pkView, bytes mlKemAuditCt, bytes aesAuditCt);\n    event RegistrationFeeUpdated(uint256 oldFee, uint256 newFee);\n    event FeesWithdrawn(address indexed to, uint256 amount);\n    event AuditorPublicKeySet(address indexed auditor, bytes publicKey);\n    event AuditorAdded(address indexed account, address indexed by);\n    event AuditorPersonalKeySet(address indexed account);\n    event AuditorKeyGiven(address indexed account, address indexed by);\n    event ImportClosed();\n    event UsernameSet(address indexed user, string username);\n    event UserUnregistered(address indexed user);\n    event SpendKeysRecorded(uint256 from, uint256 to); // recordSpendKeys went over _userList[from, to)\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\n\n    // \u2500\u2500 Errors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    error AlreadyRegistered(address user);\n    error SpendKeyTaken(uint256 pkSpend, address owner); // another address registered this pkSpend\n    error NotRegistered(address user);\n    error IndexOutOfRange(uint256 index, uint256 length);\n    error InvalidPkViewLength(uint256 got); // pkView must be 1184 bytes\n    error InvalidMlKemAuditCtLength(uint256 got); // mlKemAuditCt must be 1088 bytes\n    error InvalidAesAuditCtLength(uint256 got); // aesAuditCt must be 92 bytes\n    error InvalidAuditorPublicKeyLength(uint256 got); // auditorPublicKey must be 1184 bytes\n    error NoAuditor(); // an empty auditorPublicKey needs an auditor account to publish it\n    error NotAuditor(address caller);\n    error AuditorPublicKeyAlreadySet();\n    error AuditorPublicKeyNotSet();\n    error InvalidPersonalKeyLength(uint256 got); // a personal key must be 1184 bytes\n    error AlreadyAuditor(address account);\n    error AlreadyAdded(address account);\n    error NotAdded(address account);\n    error NoPersonalKey(address account);\n    error ImportNotOpen();\n    error ZeroAddress();\n    error InvalidUsername(string username); // 1-20 bytes of [a-z0-9_-]\n    error UsernameTaken(string username, address owner);\n    error InsufficientFee(uint256 required, uint256 provided);\n    error NotOwner();\n    error InvalidOwner();\n    error WithdrawFailed();\n\n    modifier onlyOwner() {\n        if (msg.sender != _owner) revert NotOwner();\n        _;\n    }\n\n    // The forwarder trustedForwarder replaces (docs/upgrades.md): still trusted, so the app keeps working through it\n    // until the owners' calls switch it to the new one. address(0) for none.\n    address private immutable PREVIOUS_FORWARDER;\n\n    // The implementation's constructor: trustedForwarder (and previousForwarder) may register on behalf of the\n    // account it appends to the calldata (ERC-2771); address(0) allows direct\n    // registration only. They are immutable, in the implementation's code, so a new\n    // implementation names them again. The implementation itself is never initialized.\n    /// @custom:oz-upgrades-unsafe-allow constructor\n    constructor(address trustedForwarder, address previousForwarder) ERC2771Context(trustedForwarder) {\n        PREVIOUS_FORWARDER = previousForwarder;\n        _disableInitializers();\n    }\n\n    function isTrustedForwarder(address forwarder) public view override returns (bool) {\n        return super.isTrustedForwarder(forwarder) || (forwarder != address(0) && forwarder == PREVIOUS_FORWARDER);\n    }\n\n    // initialize runs once, through the proxy. auditorPk is the auditor's ML-KEM-768\n    // encapsulation key, generated off-chain (protocol/crypto/cmd/auditor-keygen), or\n    // empty for firstAuditor to publish later. Only its length is checked here. The\n    // caller becomes the owner, with import open.\n    function initialize(bytes calldata auditorPk, address firstAuditor) external initializer {\n        if (auditorPk.length != 0 && auditorPk.length != 1184) revert InvalidAuditorPublicKeyLength(auditorPk.length);\n        if (auditorPk.length == 0 && firstAuditor == address(0)) revert NoAuditor();\n        _owner = msg.sender;\n        auditorPublicKey = auditorPk;\n        importOpen = true;\n        if (firstAuditor != address(0)) {\n            _auditors[firstAuditor].active = true;\n            _auditors[firstAuditor].added = true;\n            _auditorAccounts.push(firstAuditor);\n        }\n    }\n\n    // Only the owner points the proxy at a new implementation; onlyOwner is the whole check.\n    // solhint-disable-next-line no-empty-blocks\n    function _authorizeUpgrade(address) internal override onlyOwner {}\n\n    // \u2500\u2500 Auditors \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    // setAuditorPublicKey publishes the auditor key, once, when it was left empty at\n    // deployment, with the caller's own copy of its secret. Only an auditor may call it,\n    // directly or relayed (ERC-2771).\n    function setAuditorPublicKey(\n        bytes calldata auditorPk,\n        bytes calldata personalKey,\n        bytes calldata keyCt,\n        bytes calldata keyAesCt\n    ) external {\n        address caller = _msgSender();\n        AuditorEntry storage entry = _auditors[caller];\n        if (!entry.active) revert NotAuditor(caller);\n        if (auditorPublicKey.length != 0) revert AuditorPublicKeyAlreadySet();\n        if (auditorPk.length != 1184) revert InvalidAuditorPublicKeyLength(auditorPk.length);\n        _checkCopy(personalKey, keyCt, keyAesCt);\n        auditorPublicKey = auditorPk;\n        entry.personalKey = personalKey;\n        entry.keyCt = keyCt;\n        entry.keyAesCt = keyAesCt;\n        emit AuditorPublicKeySet(caller, auditorPk);\n    }\n\n    // addAuditor puts an address on the auditor list. It isn't an auditor yet: it\n    // publishes its personal key (setPersonalKey), then an auditor gives it a copy of\n    // the auditor key (giveAuditorKey). Only an auditor may call it.\n    function addAuditor(address account) external {\n        address caller = _msgSender();\n        if (!_auditors[caller].active) revert NotAuditor(caller);\n        if (account == address(0)) revert ZeroAddress();\n        AuditorEntry storage entry = _auditors[account];\n        if (entry.added) revert AlreadyAdded(account);\n        entry.added = true;\n        _auditorAccounts.push(account);\n        emit AuditorAdded(account, caller);\n    }\n\n    // setPersonalKey publishes the personal key an auditor will encrypt the auditor\n    // key's secret to. Only an added account that isn't an auditor yet may call it;\n    // calling it again replaces the key.\n    function setPersonalKey(bytes calldata personalKey) external {\n        address caller = _msgSender();\n        AuditorEntry storage entry = _auditors[caller];\n        if (!entry.added) revert NotAdded(caller);\n        if (entry.active) revert AlreadyAuditor(caller);\n        if (personalKey.length != 1184) revert InvalidPersonalKeyLength(personalKey.length);\n        entry.personalKey = personalKey;\n        emit AuditorPersonalKeySet(caller);\n    }\n\n    // giveAuditorKey makes an added account that published its personal key an\n    // auditor, with a copy of the auditor key's secret encrypted to that key. Only an\n    // auditor may call it.\n    function giveAuditorKey(address account, bytes calldata keyCt, bytes calldata keyAesCt) external {\n        address caller = _msgSender();\n        if (!_auditors[caller].active) revert NotAuditor(caller);\n        if (auditorPublicKey.length == 0) revert AuditorPublicKeyNotSet();\n        AuditorEntry storage entry = _auditors[account];\n        if (!entry.added) revert NotAdded(account);\n        if (entry.active) revert AlreadyAuditor(account);\n        if (entry.personalKey.length == 0) revert NoPersonalKey(account);\n        _checkCopy(entry.personalKey, keyCt, keyAesCt);\n        entry.active = true;\n        entry.keyCt = keyCt;\n        entry.keyAesCt = keyAesCt;\n        emit AuditorKeyGiven(account, caller);\n    }\n\n    // isAuditor returns true for an account holding a copy of the auditor key (or named\n    // at deployment to publish it).\n    function isAuditor(address account) external view returns (bool) {\n        return _auditors[account].active;\n    }\n\n    // getAuditorAccounts returns the auditors and the added accounts waiting for their copy, in order.\n    function getAuditorAccounts() external view returns (address[] memory) {\n        return _auditorAccounts;\n    }\n\n    // getAuditorEntry returns an account's auditor entry: empty for one never added.\n    function getAuditorEntry(\n        address account\n    ) external view returns (bool active, bytes memory personalKey, bytes memory keyCt, bytes memory keyAesCt) {\n        AuditorEntry storage entry = _auditors[account];\n        return (entry.active, entry.personalKey, entry.keyCt, entry.keyAesCt);\n    }\n\n    function _checkCopy(bytes memory personalKey, bytes calldata keyCt, bytes calldata keyAesCt) private pure {\n        if (personalKey.length != 1184) revert InvalidPersonalKeyLength(personalKey.length);\n        if (keyCt.length != 1088) revert InvalidMlKemAuditCtLength(keyCt.length);\n        if (keyAesCt.length != 92) revert InvalidAesAuditCtLength(keyAesCt.length);\n    }\n\n    // \u2500\u2500 Registration \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    // register publishes the caller's spend key, view key, and audit ciphertexts on-chain.\n    // mlKemAuditCt is the ML-KEM-768 capsule produced by encapsulate(pk_auditor).\n    // aesAuditCt   is the AES-256-GCM encryption of sk_view, keyed by HKDF(ss), with\n    //              mlKemAuditCt as AEAD associated data \u2014 binding the two ciphertexts.\n    // username   is the account's unique username (see Usernames above).\n    // Requires msg.value >= registrationFee (Sybil protection when fee > 0).\n    // Each address can only register once, and each pkSpend under one address only. The\n    // address is _msgSender(): the caller, or the account a call from the trusted forwarder is made for.\n    function register(\n        uint256 pkSpend,\n        bytes calldata pkView,\n        bytes calldata mlKemAuditCt,\n        bytes calldata aesAuditCt,\n        string calldata username\n    ) external payable {\n        if (msg.value < registrationFee) revert InsufficientFee(registrationFee, msg.value);\n        _register(_msgSender(), pkSpend, pkView, mlKemAuditCt, aesAuditCt, username);\n    }\n\n    function _register(\n        address user,\n        uint256 pkSpend,\n        bytes calldata pkView,\n        bytes calldata mlKemAuditCt,\n        bytes calldata aesAuditCt,\n        string calldata username\n    ) private {\n        if (auditorPublicKey.length == 0) revert AuditorPublicKeyNotSet();\n        if (pkView.length != 1184) revert InvalidPkViewLength(pkView.length);\n        if (mlKemAuditCt.length != 1088) revert InvalidMlKemAuditCtLength(mlKemAuditCt.length);\n        if (aesAuditCt.length != 92) revert InvalidAesAuditCtLength(aesAuditCt.length);\n        if (_keys[user].registered) revert AlreadyRegistered(user);\n        address keyOwner = _spendKeyOwner[pkSpend];\n        if (keyOwner != address(0)) revert SpendKeyTaken(pkSpend, keyOwner);\n        _spendKeyOwner[pkSpend] = user;\n        _userIndex[user] = uint32(_userList.length);\n        _userList.push(user);\n        _keys[user] = UserKeys({\n            registered: true,\n            pkSpend: pkSpend,\n            pkView: pkView,\n            mlKemAuditCt: mlKemAuditCt,\n            aesAuditCt: aesAuditCt\n        });\n        emit UserRegistered(user, pkSpend, pkView, mlKemAuditCt, aesAuditCt);\n        _setUsername(user, username);\n    }\n\n    // unregister removes the caller's keys, escrow and username (freeing it) and drops the address from the user list;\n    // the last account takes its place there, so registration order isn't kept after a removal. The address may\n    // register again. Notes paid to it stay in the vault, spendable only with its spend key, and its earlier\n    // UserRegistered event (with the escrow) stays in the chain's history.\n    function unregister() external {\n        address user = _msgSender();\n        if (!_keys[user].registered) revert NotRegistered(user);\n        uint32 index = _userIndex[user];\n        address last = _userList[_userList.length - 1];\n        _userList[index] = last;\n        _userIndex[last] = index;\n        _userList.pop();\n        delete _userIndex[user];\n        uint256 pkSpend = _keys[user].pkSpend;\n        if (_spendKeyOwner[pkSpend] == user) delete _spendKeyOwner[pkSpend];\n        delete _keys[user];\n        bytes memory name = bytes(_usernames[user]);\n        if (name.length != 0) delete _usernameOwner[keccak256(name)];\n        delete _usernames[user];\n        emit UserUnregistered(user);\n    }\n\n    // \u2500\u2500 Spend keys \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    // spendKeyOwner returns the address a pkSpend is registered by, or address(0). An entry registered before the\n    // upgrade that added this reads address(0) until recordSpendKeys has gone over it.\n    function spendKeyOwner(uint256 pkSpend) external view returns (address) {\n        return _spendKeyOwner[pkSpend];\n    }\n\n    // recordSpendKeys records the pkSpend of the users at _userList[from, from + count) that registered before the\n    // upgrade that added _spendKeyOwner, so their keys can't be registered again by another address. Anyone may call\n    // it: it only copies what the registry already holds, and a key already recorded keeps its address (the first\n    // registered wins). The owners' upgrade runs it over every user (count past the end stops at the end); a registry\n    // too large for one transaction is recorded in pages.\n    function recordSpendKeys(uint256 from, uint256 count) external {\n        uint256 length = _userList.length;\n        uint256 to = count > length - (from < length ? from : length) ? length : from + count;\n        for (uint256 i = from; i < to; i++) {\n            address user = _userList[i];\n            uint256 pkSpend = _keys[user].pkSpend;\n            if (_spendKeyOwner[pkSpend] == address(0)) _spendKeyOwner[pkSpend] = user;\n        }\n        emit SpendKeysRecorded(from < to ? from : to, to);\n    }\n\n    // \u2500\u2500 Usernames \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    // setUsername changes a registered account's username, freeing the old one.\n    function setUsername(string calldata username) external {\n        address user = _msgSender();\n        if (!_keys[user].registered) revert NotRegistered(user);\n        _setUsername(user, username);\n    }\n\n    // usernameOf returns an account's username, or \"\" if it has none.\n    function usernameOf(address user) external view returns (string memory) {\n        return _usernames[user];\n    }\n\n    // ownerOfUsername returns the account holding a username, or address(0).\n    function ownerOfUsername(string calldata username) external view returns (address) {\n        return _usernameOwner[keccak256(bytes(username))];\n    }\n\n    // getUsernames returns the usernames of several accounts at once (\"\" for none).\n    function getUsernames(address[] calldata users) external view returns (string[] memory names) {\n        names = new string[](users.length);\n        for (uint256 i = 0; i < users.length; i++) names[i] = _usernames[users[i]];\n    }\n\n    function _setUsername(address user, string calldata username) private {\n        bytes memory name = bytes(username);\n        if (!_validUsername(name)) revert InvalidUsername(username);\n        bytes32 key = keccak256(name);\n        address holder = _usernameOwner[key];\n        if (holder != address(0) && holder != user) revert UsernameTaken(username, holder);\n        bytes memory old = bytes(_usernames[user]);\n        if (old.length != 0) delete _usernameOwner[keccak256(old)];\n        _usernameOwner[key] = user;\n        _usernames[user] = username;\n        emit UsernameSet(user, username);\n    }\n\n    function _validUsername(bytes memory name) private pure returns (bool) {\n        if (name.length == 0 || name.length > 20) return false;\n        for (uint256 i = 0; i < name.length; i++) {\n            bytes1 c = name[i];\n            bool letter = c >= 0x61 && c <= 0x7a; // a-z\n            bool digit = c >= 0x30 && c <= 0x39; // 0-9\n            if (!letter && !digit && c != 0x5f && c != 0x2d) return false; // _ -\n        }\n        return true;\n    }\n\n    // \u2500\u2500 Key lookups \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    // getKeys returns the spend and view public keys for a registered address.\n    function getKeys(address user) external view returns (uint256 pkSpend, bytes memory pkView) {\n        UserKeys storage k = _keys[user];\n        if (!k.registered) revert NotRegistered(user);\n        return (k.pkSpend, k.pkView);\n    }\n\n    // getAuditCiphertexts returns the audit ciphertext pair for a registered address.\n    // The auditor calls this to recover the user's sk_view:\n    //   ss      = decapsulate(sk_auditor, mlKemAuditCt)\n    //   enc_key = HKDF(ss, \"enygma-audit-view-key-v1\")\n    //   sk_view = AES-256-GCM-decrypt(enc_key, aesAuditCt, AAD=mlKemAuditCt)\n    function getAuditCiphertexts(\n        address user\n    ) external view returns (bytes memory mlKemAuditCt, bytes memory aesAuditCt) {\n        UserKeys storage k = _keys[user];\n        if (!k.registered) revert NotRegistered(user);\n        return (k.mlKemAuditCt, k.aesAuditCt);\n    }\n\n    // isRegistered returns true if the address has called register().\n    function isRegistered(address user) external view returns (bool) {\n        return _keys[user].registered;\n    }\n\n    // getUserCount returns the total number of registered users.\n    function getUserCount() external view returns (uint256) {\n        return _userList.length;\n    }\n\n    // getUserAt returns the address at position index in registration order.\n    function getUserAt(uint256 index) external view returns (address) {\n        if (index >= _userList.length) revert IndexOutOfRange(index, _userList.length);\n        return _userList[index];\n    }\n\n    // getUserIndex returns the 0-based registration index for a registered user.\n    function getUserIndex(address user) external view returns (uint32) {\n        if (!_keys[user].registered) revert NotRegistered(user);\n        return _userIndex[user];\n    }\n\n    // getAllUsers returns all registered addresses in registration order.\n    // Use only off-chain \u2014 gas cost grows with the number of registered users.\n    function getAllUsers() external view returns (address[] memory) {\n        return _userList;\n    }\n\n    // \u2500\u2500 Import from an earlier registry \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    // importUser registers an account of an earlier registry with the same auditor key:\n    // its keys, escrow and username, as that registry holds them. Only the owner, while\n    // import is open.\n    function importUser(\n        address user,\n        uint256 pkSpend,\n        bytes calldata pkView,\n        bytes calldata mlKemAuditCt,\n        bytes calldata aesAuditCt,\n        string calldata username\n    ) external onlyOwner {\n        if (!importOpen) revert ImportNotOpen();\n        _register(user, pkSpend, pkView, mlKemAuditCt, aesAuditCt, username);\n    }\n\n    // importAuditor copies an earlier registry's auditor entry, its copy of the auditor\n    // key included. Only the owner, while import is open.\n    function importAuditor(\n        address account,\n        bytes calldata personalKey,\n        bytes calldata keyCt,\n        bytes calldata keyAesCt\n    ) external onlyOwner {\n        if (!importOpen) revert ImportNotOpen();\n        _checkCopy(personalKey, keyCt, keyAesCt);\n        AuditorEntry storage entry = _auditors[account];\n        if (!entry.added) _auditorAccounts.push(account);\n        entry.active = true;\n        entry.added = true;\n        entry.personalKey = personalKey;\n        entry.keyCt = keyCt;\n        entry.keyAesCt = keyAesCt;\n        emit AuditorAdded(account, msg.sender);\n        emit AuditorKeyGiven(account, msg.sender);\n    }\n\n    // closeImport ends importing for good, before the owner hands over.\n    function closeImport() external onlyOwner {\n        importOpen = false;\n        emit ImportClosed();\n    }\n\n    // \u2500\u2500 Sybil protection admin \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    // setRegistrationFee sets the ETH fee required per registration.\n    // Set to 0 to allow free registration (default).\n    // Set to > 0 to make Sybil attacks economically costly.\n    function setRegistrationFee(uint256 fee) external onlyOwner {\n        uint256 old = registrationFee;\n        registrationFee = fee;\n        emit RegistrationFeeUpdated(old, fee);\n    }\n\n    // withdrawFees transfers all collected registration fees to the owner.\n    function withdrawFees() external onlyOwner {\n        uint256 balance = address(this).balance;\n        (bool ok, ) = _owner.call{value: balance}(\"\");\n        if (!ok) revert WithdrawFailed();\n        emit FeesWithdrawn(_owner, balance);\n    }\n\n    // owner returns the contract owner address.\n    function owner() external view returns (address) {\n        return _owner;\n    }\n\n    // transferOwnership hands the owner's powers (the registration fee and its withdrawal, upgrades and import) to\n    // newOwner, such as the OwnerMultisig that holds the protocol contracts' roles, so no single deployer key keeps them\n    // (README, Enygma code issues #6). A direct call: the owner is never the account a forwarder appends.\n    function transferOwnership(address newOwner) external onlyOwner {\n        if (newOwner == address(0)) revert InvalidOwner();\n        emit OwnershipTransferred(_owner, newOwner);\n        _owner = newOwner;\n    }\n}\n",
+ "creation_status": "success",
+ "file_path": "project/src/UserRegistry.sol"
+}
